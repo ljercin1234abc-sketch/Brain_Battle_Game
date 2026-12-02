@@ -1,0 +1,660 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brain Battle | Mind Challenge</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #0b0b19;
+  color: white;
+  min-height: 100vh;
+  background-image:
+    radial-gradient(circle at 10% 10%, #39207855, transparent 35%),
+    radial-gradient(circle at 90% 90%, #086b7850, transparent 35%);
+}
+
+.container {
+  max-width: 1050px;
+  margin: auto;
+  padding: 35px 20px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 50px;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 900;
+  color: #a78bfa;
+}
+
+.logo span { color: white; }
+
+.best-score {
+  background: #ffffff12;
+  border: 1px solid #ffffff20;
+  padding: 11px 16px;
+  border-radius: 12px;
+  font-size: 13px;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 38px;
+}
+
+.hero-icon {
+  font-size: 65px;
+  margin-bottom: 12px;
+}
+
+.hero h1 {
+  font-size: clamp(35px, 7vw, 60px);
+  font-weight: 900;
+  letter-spacing: -2px;
+}
+
+.hero h1 span {
+  background: linear-gradient(90deg,#a78bfa,#4dd9e8);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  color: #aaa9c1;
+  margin-top: 12px;
+  line-height: 1.7;
+}
+
+.panel {
+  background: #17172a;
+  border: 1px solid #ffffff18;
+  padding: 28px;
+  border-radius: 22px;
+  margin-bottom: 25px;
+}
+
+h2 { margin-bottom: 18px; }
+
+.name-area {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+input {
+  flex: 1;
+  min-width: 180px;
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid #45415f;
+  background: #0d0d1e;
+  color: white;
+  outline: none;
+  font-size: 15px;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 700;
+  transition: .2s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.15);
+}
+
+.primary {
+  background: linear-gradient(100deg,#8b5cf6,#06b6d4);
+  color: white;
+  padding: 14px 22px;
+  border-radius: 12px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 17px;
+}
+
+.game-card {
+  background: linear-gradient(140deg,#252440,#19192e);
+  border: 1px solid #ffffff18;
+  padding: 23px;
+  border-radius: 17px;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.game-card:hover {
+  border-color: #a78bfa;
+  transform: translateY(-5px);
+}
+
+.game-icon { font-size: 37px; }
+
+.game-card h3 {
+  margin: 13px 0 8px;
+}
+
+.game-card p {
+  font-size: 13px;
+  color: #aaa9c1;
+  line-height: 1.6;
+}
+
+.tag {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 6px 10px;
+  border-radius: 20px;
+  background: #8b5cf622;
+  color: #c4b5fd;
+  font-size: 11px;
+}
+
+#gameScreen, #resultScreen { display: none; }
+
+.game-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.stat {
+  background: #ffffff12;
+  padding: 12px 17px;
+  border-radius: 12px;
+  font-size: 14px;
+}
+
+.timer {
+  color: #67e8f9;
+  font-weight: 800;
+}
+
+.progress {
+  height: 7px;
+  background: #34334b;
+  border-radius: 10px;
+  margin-bottom: 25px;
+  overflow: hidden;
+}
+
+#progressBar {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg,#8b5cf6,#06b6d4);
+  transition: width 1s linear;
+}
+
+#questionTitle {
+  font-size: 23px;
+  margin-bottom: 22px;
+  line-height: 1.5;
+}
+
+.answers {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 12px;
+}
+
+.answer-btn {
+  background: #26253e;
+  color: white;
+  padding: 17px 12px;
+  border: 1px solid #ffffff20;
+  border-radius: 12px;
+  font-size: 16px;
+}
+
+.answer-btn.correct {
+  background: #087b54;
+}
+
+.answer-btn.wrong {
+  background: #a42d45;
+}
+
+.answer-btn:disabled {
+  cursor: default;
+}
+
+#feedback {
+  min-height: 30px;
+  margin-top: 18px;
+  color: #67e8f9;
+  font-weight: 700;
+}
+
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 12px;
+}
+
+.memory-card {
+  min-height: 80px;
+  font-size: 32px;
+  background: #292641;
+  border: 1px solid #ffffff25;
+  border-radius: 13px;
+  color: white;
+}
+
+.memory-card.matched {
+  background: #087b54;
+  cursor: default;
+}
+
+.memory-card:disabled {
+  cursor: default;
+}
+
+.result {
+  text-align: center;
+  padding: 25px 5px;
+}
+
+.result-icon { font-size: 75px; }
+
+.result h2 {
+  font-size: 34px;
+  margin: 15px 0;
+}
+
+.final-score {
+  font-size: 55px;
+  font-weight: 900;
+  color: #67e8f9;
+  margin: 15px;
+}
+
+footer {
+  text-align: center;
+  padding: 30px 10px;
+  color: #85839f;
+  font-size: 12px;
+}
+
+.hidden { display: none !important; }
+
+@media(max-width:600px) {
+  .grid { grid-template-columns: 1fr; }
+  .answers { grid-template-columns: 1fr; }
+  .panel { padding: 20px 15px; }
+  header { margin-bottom: 35px; }
+  .memory-grid { gap: 7px; }
+  .memory-card { min-height: 65px; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <div class="logo">🧠 BRAIN<span>BATTLE</span></div>
+  <div class="best-score">🏆 Best Score: <b id="bestScore">0</b></div>
+</header>
+
+<section id="homeScreen">
+  <div class="hero">
+    <div class="hero-icon">🧠</div>
+    <h1>Train Your Brain.<br><span>Beat The Clock.</span></h1>
+    <p>Challenge your mind, test your memory and become the ultimate Brain Champion!</p>
+  </div>
+
+  <div class="panel">
+    <h2>👋 Welcome, Challenger!</h2>
+    <div class="name-area">
+      <input id="playerName" placeholder="Enter your name..." maxlength="20">
+      <button class="primary" onclick="startGame()">Start Playing →</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>🎮 Choose Your Challenge</h2>
+    <div class="grid">
+      <div class="game-card" onclick="selectGame('memory')">
+        <div class="game-icon">🃏</div>
+        <h3>Memory Match</h3>
+        <p>Remember the cards and find matching pairs.</p>
+        <span class="tag">MEMORY SKILL</span>
+      </div>
+
+      <div class="game-card" onclick="selectGame('number')">
+        <div class="game-icon">🔢</div>
+        <h3>Number Ninja</h3>
+        <p>Find the missing number in number sequences.</p>
+        <span class="tag">MATH SKILL</span>
+      </div>
+
+      <div class="game-card" onclick="selectGame('quiz')">
+        <div class="game-icon">⚡</div>
+        <h3>Quick Quiz</h3>
+        <p>Answer fun general knowledge questions quickly.</p>
+        <span class="tag">KNOWLEDGE</span>
+      </div>
+
+      <div class="game-card" onclick="selectGame('pattern')">
+        <div class="game-icon">🎨</div>
+        <h3>Pattern Master</h3>
+        <p>Understand the pattern and choose what comes next.</p>
+        <span class="tag">LOGIC SKILL</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gameScreen">
+  <div class="panel">
+    <div class="game-top">
+      <div class="stat">👤 <span id="currentPlayer"></span></div>
+      <div class="stat">⭐ Score: <b id="score">0</b></div>
+      <div class="stat timer">⏱ <span id="time">45</span>s</div>
+    </div>
+
+    <div class="progress">
+      <div id="progressBar"></div>
+    </div>
+
+    <h2 id="gameName">Challenge</h2>
+    <div id="questionArea">
+      <h3 id="questionTitle"></h3>
+      <div id="answers" class="answers"></div>
+    </div>
+    <div id="feedback"></div>
+    <br>
+    <button class="primary" onclick="goHome()">← Back to Home</button>
+  </div>
+</section>
+
+<section id="resultScreen">
+  <div class="panel result">
+    <div class="result-icon">🏆</div>
+    <h2>Challenge Completed!</h2>
+    <p id="resultMessage">Amazing work!</p>
+    <div class="final-score" id="finalScore">0</div>
+    <p>Points Earned</p>
+    <br>
+    <p id="rank"></p>
+    <br>
+    <button class="primary" onclick="goHome()">Play Again ↻</button>
+  </div>
+</section>
+
+<footer>
+  Brain Battle © 2026 | Train Your Brain. Every Day.
+</footer>
+
+</div>
+
+<script>
+let player = "";
+let score = 0;
+let timeLeft = 45;
+let timer;
+let currentMode = "";
+let questionIndex = 0;
+let memoryFirst = null;
+let memoryLock = false;
+let memoryMatches = 0;
+
+const $ = id => document.getElementById(id);
+
+function getBest() {
+  return Number(localStorage.getItem("brainBattleBest") || 0);
+}
+
+$("bestScore").textContent = getBest();
+
+function startGame() {
+  player = $("playerName").value.trim();
+
+  if (!player) {
+    alert("Please enter your name first!");
+    return;
+  }
+
+  $("currentPlayer").textContent = player;
+  $("homeScreen").style.display = "block";
+  $("playerName").blur();
+}
+
+function selectGame(mode) {
+  player = $("playerName").value.trim();
+
+  if (!player) {
+    alert("Please enter your name first!");
+    $("playerName").focus();
+    return;
+  }
+
+  currentMode = mode;
+  score = 0;
+  timeLeft = 45;
+  questionIndex = 0;
+  memoryMatches = 0;
+  memoryFirst = null;
+  memoryLock = false;
+
+  $("homeScreen").style.display = "none";
+  $("resultScreen").style.display = "none";
+  $("gameScreen").style.display = "block";
+
+  $("score").textContent = score;
+  $("time").textContent = timeLeft;
+  $("progressBar").style.width = "100%";
+  $("feedback").textContent = "";
+
+  const names = {
+    memory: "🃏 Memory Match",
+    number: "🔢 Number Ninja",
+    quiz: "⚡ Quick Quiz",
+    pattern: "🎨 Pattern Master"
+  };
+
+  $("gameName").textContent = names[mode];
+
+  if (mode === "memory") setupMemory();
+  else showQuestion();
+
+  clearInterval(timer);
+  timer = setInterval(() => {
+    timeLeft--;
+    $("time").textContent = timeLeft;
+    $("progressBar").style.width =
+      (timeLeft / 45 * 100) + "%";
+
+    if (timeLeft <= 0) endGame();
+  }, 1000);
+}
+
+const questions = {
+  number: [
+    {q:"2, 4, 6, 8, ?",a:["9","10","12","14"],c:"10"},
+    {q:"5, 10, 20, 40, ?",a:["45","60","80","100"],c:"80"},
+    {q:"1, 4, 9, 16, ?",a:["20","25","30","36"],c:"25"},
+    {q:"3, 6, 9, 12, ?",a:["13","14","15","18"],c:"15"},
+    {q:"100, 90, 80, 70, ?",a:["50","55","60","65"],c:"60"},
+    {q:"2, 6, 12, 20, ?",a:["24","28","30","32"],c:"30"},
+    {q:"1, 2, 4, 8, ?",a:["10","12","16","18"],c:"16"}
+  ],
+  quiz: [
+    {q:"Which planet is known as the Red Planet?",a:["Earth","Mars","Venus","Jupiter"],c:"Mars"},
+    {q:"How many days are there in a leap year?",a:["364","365","366","367"],c:"366"},
+    {q:"Which is the largest ocean?",a:["Indian","Atlantic","Pacific","Arctic"],c:"Pacific"},
+    {q:"What is the capital of Japan?",a:["Seoul","Tokyo","Beijing","Bangkok"],c:"Tokyo"},
+    {q:"Which gas do plants absorb?",a:["Oxygen","Nitrogen","Carbon dioxide","Hydrogen"],c:"Carbon dioxide"},
+    {q:"How many sides does a hexagon have?",a:["5","6","7","8"],c:"6"},
+    {q:"Which animal is known as the King of the Jungle?",a:["Tiger","Lion","Elephant","Leopard"],c:"Lion"}
+  ],
+  pattern: [
+    {q:"🔴 🔵 🔴 🔵 🔴 ?",a:["🔴","🔵","🟢","🟡"],c:"🔵"},
+    {q:"⭐ ⭐ 🌙 ⭐ ⭐ 🌙 ?",a:["⭐","🌙","☀️","❤️"],c:"⭐"},
+    {q:"🟩 🟩 🟥 🟩 🟩 🟥 ?",a:["🟥","🟩","🟦","🟨"],c:"🟩"},
+    {q:"1, 3, 1, 3, 1, ?",a:["1","2","3","4"],c:"3"},
+    {q:"🐱 🐶 🐱 🐶 🐱 ?",a:["🐱","🐶","🐭","🐰"],c:"🐶"},
+    {q:"🔺 🔺 ⚪ 🔺 🔺 ⚪ ?",a:["🔺","⚪","🟪","🟠"],c:"🔺"},
+    {q:"A, B, A, B, A, ?",a:["A","B","C","D"],c:"B"}
+  ]
+};
+
+function showQuestion() {
+  const list = questions[currentMode];
+  const q = list[questionIndex % list.length];
+
+  $("questionTitle").textContent = q.q;
+  $("answers").innerHTML = "";
+
+  q.a.forEach(answer => {
+    const btn = document.createElement("button");
+    btn.className = "answer-btn";
+    btn.textContent = answer;
+    btn.onclick = () => checkAnswer(btn, answer, q.c);
+    $("answers").appendChild(btn);
+  });
+}
+
+function checkAnswer(btn, answer, correct) {
+  const buttons = document.querySelectorAll(".answer-btn");
+  buttons.forEach(b => b.disabled = true);
+
+  if (answer === correct) {
+    score += 10;
+    btn.classList.add("correct");
+    $("feedback").textContent = "🎉 Correct! +10 points";
+  } else {
+    btn.classList.add("wrong");
+    $("feedback").textContent = "❌ Correct answer: " + correct;
+    buttons.forEach(b => {
+      if (b.textContent === correct) b.classList.add("correct");
+    });
+  }
+
+  $("score").textContent = score;
+  questionIndex++;
+
+  setTimeout(() => {
+    if (timeLeft > 0) {
+      $("feedback").textContent = "";
+      showQuestion();
+    }
+  }, 850);
+}
+
+function setupMemory() {
+  $("questionTitle").textContent =
+    "Find all 6 matching pairs! Click two cards at a time.";
+
+  const emojis = ["🍎","🚀","🎯","🐼","⚽","🌈"];
+  const cards = [...emojis,...emojis].sort(() => Math.random() - 0.5);
+
+  $("answers").className = "memory-grid";
+  $("answers").innerHTML = "";
+
+  cards.forEach((emoji,index) => {
+    const btn = document.createElement("button");
+    btn.className = "memory-card";
+    btn.textContent = "❔";
+    btn.dataset.emoji = emoji;
+    btn.dataset.index = index;
+    btn.onclick = () => flipCard(btn);
+    $("answers").appendChild(btn);
+  });
+}
+
+function flipCard(btn) {
+  if (memoryLock || btn.disabled || btn === memoryFirst) return;
+
+  btn.textContent = btn.dataset.emoji;
+  btn.disabled = true;
+
+  if (!memoryFirst) {
+    memoryFirst = btn;
+    return;
+  }
+
+  if (memoryFirst.dataset.emoji === btn.dataset.emoji) {
+    memoryFirst.classList.add("matched");
+    btn.classList.add("matched");
+    memoryMatches++;
+    score += 10;
+    $("score").textContent = score;
+    $("feedback").textContent = "✨ Match found! +10 points";
+    memoryFirst = null;
+
+    if (memoryMatches === 6) {
+      setTimeout(endGame, 600);
+    }
+  } else {
+    memoryLock = true;
+    $("feedback").textContent = "Try another pair!";
+
+    setTimeout(() => {
+      memoryFirst.textContent = "❔";
+      btn.textContent = "❔";
+      memoryFirst.disabled = false;
+      btn.disabled = false;
+      memoryFirst = null;
+      memoryLock = false;
+    }, 800);
+  }
+}
+
+function endGame() {
+  clearInterval(timer);
+
+  $("gameScreen").style.display = "none";
+  $("resultScreen").style.display = "block";
+
+  const best = Math.max(score, getBest());
+  localStorage.setItem("brainBattleBest", best);
+  $("bestScore").textContent = best;
+
+  $("finalScore").textContent = score;
+  $("resultMessage").textContent = "Well played, " + player + "!";
+
+  let rank = "🌱 Brain Beginner";
+  if (score >= 60) rank = "🧠 Brain Master";
+  else if (score >= 30) rank = "⚡ Smart Thinker";
+  else if (score >= 10) rank = "⭐ Quick Learner";
+
+  $("rank").textContent = "Your Rank: " + rank;
+}
+
+function goHome() {
+  clearInterval(timer);
+  $("gameScreen").style.display = "none";
+  $("resultScreen").style.display = "none";
+  $("homeScreen").style.display = "block";
+  $("answers").className = "answers";
+  $("feedback").textContent = "";
+}
+</script>
+</body>
+</html>
