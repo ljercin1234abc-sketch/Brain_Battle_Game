@@ -3,412 +3,729 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Brain Battle 2.0 | The Mind Vault</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cyber Heist: Zero Hour</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root {
-  --bg:#090b18;
-  --panel:#13182a;
-  --purple:#9b7bff;
-  --cyan:#4de4ef;
-  --muted:#929bb6;
-  --green:#49e0a0;
-  --red:#ff6686;
+  --cyan:#50eaff;
+  --purple:#a78bfa;
+  --pink:#ff4eac;
+  --bg:#080b17;
+  --panel:#11182a;
+  --muted:#8997b5;
 }
-*{box-sizing:border-box;margin:0;padding:0}
+*{box-sizing:border-box}
 body{
-  background:var(--bg);
-  color:white;
-  font-family:Inter,sans-serif;
-  min-height:100vh;
-  background-image:
-  radial-gradient(ellipse at 10% 0%,#5532a733,transparent 40%),
-  radial-gradient(ellipse at 100% 80%,#087d9b22,transparent 40%);
+ margin:0;background:var(--bg);color:white;
+ font-family:Inter,Arial,sans-serif;
+ min-height:100vh;
+ background-image:radial-gradient(ellipse at 50% 0%,#28205b55,transparent 55%);
 }
-button,input{font:inherit}
-button{cursor:pointer}
-.app{max-width:1050px;margin:auto;padding:25px 20px 50px}
-header{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:40px}
-.logo{font-weight:900;font-size:23px;letter-spacing:-1px}
-.logo span{color:var(--cyan)}
-.version{color:var(--purple);font-size:10px;letter-spacing:2px}
-.header-right{display:flex;gap:10px;align-items:center}
-.pill{padding:10px 14px;border:1px solid #ffffff1c;background:#ffffff09;border-radius:12px;font-size:12px}
-.hero{text-align:center;padding:45px 15px 35px}
-.orb{width:110px;height:110px;margin:0 auto 25px;border-radius:32px;display:grid;place-items:center;font-size:56px;background:linear-gradient(135deg,#6d49d6,#087e9a);box-shadow:0 0 65px #8c65ff55;transform:rotate(-5deg)}
-.eyebrow{font-size:11px;letter-spacing:4px;color:var(--cyan);font-weight:800;margin-bottom:14px}
-h1{font-size:clamp(38px,8vw,72px);font-weight:900;letter-spacing:-3px;line-height:1.05}
-.gradient{background:linear-gradient(90deg,#a78bfa,#4de4ef);background-clip:text;color:transparent}
-.subtitle{max-width:570px;margin:18px auto;color:var(--muted);line-height:1.8;font-size:14px}
-.btn{border:0;border-radius:12px;padding:15px 23px;background:linear-gradient(100deg,#8057ee,#168fae);color:white;font-weight:800;box-shadow:0 8px 25px #7955e533;transition:.2s}
-.btn:hover{transform:translateY(-3px);filter:brightness(1.15)}
-.btn.secondary{background:#ffffff0c;border:1px solid #ffffff25;box-shadow:none}
-.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
-.section{margin-top:28px}
-.section-title{font-size:13px;letter-spacing:2px;color:var(--muted);margin-bottom:15px}
-.mission-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-.mission{background:linear-gradient(145deg,#1a2037,#111526);border:1px solid #ffffff16;padding:17px 12px;border-radius:16px;min-height:145px}
-.mission .emoji{font-size:30px;margin-bottom:15px}
-.mission h3{font-size:12px;margin-bottom:7px}
-.mission p{font-size:10px;color:var(--muted);line-height:1.5}
-.mission.active{border-color:var(--purple)}
-.mission.locked{opacity:.42}
-.panel{background:linear-gradient(145deg,#171e33,#111627);border:1px solid #ffffff19;border-radius:20px;padding:26px;margin-top:22px}
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
-.feature{background:#ffffff08;padding:17px;border-radius:13px}
-.feature b{font-size:13px}
-.feature p{color:var(--muted);font-size:11px;margin-top:6px;line-height:1.6}
-.screen{display:none}
-.game-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:20px}
-.stat{background:#ffffff0c;border:1px solid #ffffff16;border-radius:11px;padding:11px 14px;font-size:12px}
-.stat strong{color:var(--cyan)}
-.progress{height:6px;background:#ffffff16;border-radius:10px;overflow:hidden;margin-bottom:25px}
-.progress div{height:100%;background:linear-gradient(90deg,var(--purple),var(--cyan));width:0;transition:.4s}
-.room-label{font-size:10px;letter-spacing:3px;color:var(--cyan);margin-bottom:12px}
-h2{font-size:clamp(23px,4vw,34px);margin-bottom:12px}
-.description{font-size:13px;color:var(--muted);line-height:1.8;margin-bottom:22px}
-.challenge{background:#0b1020;border:1px solid #ffffff18;border-radius:15px;padding:23px;margin:18px 0}
-.options{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.option{background:#222a43;color:white;border:1px solid #ffffff20;border-radius:12px;padding:15px;font-size:15px;font-weight:700}
-.option:hover{border-color:var(--cyan);background:#283653}
-.option.good{background:#126446;border-color:var(--green)}
-.option.bad{background:#712d46;border-color:var(--red)}
-.feedback{min-height:28px;color:var(--cyan);font-size:13px;font-weight:700;margin:15px 0}
-.big-symbols{font-size:38px;letter-spacing:12px;text-align:center;padding:20px 5px;line-height:1.6}
-.signal-buttons{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:15px}
-.signal-buttons button{font-size:29px;padding:16px 5px;border:1px solid #ffffff20;background:#242b43;border-radius:12px;color:white}
-.signal-buttons button:active{background:#7658c8}
-.code-input{width:100%;background:#171e33;border:1px solid #4c5470;color:white;border-radius:12px;padding:16px;font-size:20px;letter-spacing:5px;text-align:center;outline:none;margin:12px 0}
-.code-input:focus{border-color:var(--cyan)}
-.route{display:block;width:100%;text-align:left;background:#202943;border:1px solid #ffffff1c;color:white;padding:16px;border-radius:12px;margin:10px 0}
-.route:hover{border-color:var(--cyan)}
-#gameScreen .panel{margin-top:0}
-#gameScreen .btn{margin-top:5px}
-.result{text-align:center;padding:45px 20px}
-.result-icon{font-size:75px;margin-bottom:20px}
-.result-score{font-size:65px;font-weight:900;color:var(--cyan);margin:15px}
-.result p{color:var(--muted);line-height:1.8}
+button{font:inherit;cursor:pointer}
+.app{max-width:1200px;margin:auto;padding:18px}
+header{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:15px;margin-bottom:17px;flex-wrap:wrap
+}
+.brand{font-family:Orbitron,sans-serif;font-size:21px;font-weight:900;letter-spacing:1px}
+.brand span{color:var(--cyan)}
+.tagline{font-size:9px;letter-spacing:3px;color:var(--purple);margin-top:5px}
+.header-right{display:flex;gap:8px;flex-wrap:wrap}
+.stat{
+ background:#151d31;border:1px solid #ffffff16;border-radius:9px;
+ padding:9px 13px;font-size:11px;color:#aab7d2
+}
+.stat strong{color:var(--cyan);margin-left:5px}
+.game-layout{display:grid;grid-template-columns:minmax(0,1fr) 245px;gap:14px}
+.game-wrap{
+ position:relative;background:#080d1b;border:1px solid #343b60;
+ border-radius:14px;overflow:hidden;box-shadow:0 0 45px #5a44bd17;
+}
+canvas{display:block;width:100%;height:auto;aspect-ratio:3/2;image-rendering:auto}
+.sidebar{display:flex;flex-direction:column;gap:12px}
+.card{
+ background:linear-gradient(145deg,#151d32,#0f1424);
+ border:1px solid #ffffff15;border-radius:12px;padding:16px
+}
+.card-title{font-family:Orbitron,sans-serif;font-size:10px;letter-spacing:2px;color:var(--cyan);margin-bottom:13px}
+.mission-name{font-weight:800;font-size:15px;margin-bottom:8px}
+.mission-desc{font-size:11px;line-height:1.7;color:var(--muted)}
+.objective{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #ffffff12;font-size:11px}
+.objective:last-child{border:0}
+.objective b{color:var(--cyan)}
+.controls{font-size:11px;color:var(--muted);line-height:2}
+kbd{background:#27314a;border:1px solid #495474;border-radius:4px;padding:3px 6px;color:white;font-size:10px}
+.action-btn{
+ border:1px solid #ffffff20;border-radius:8px;background:#1b2641;
+ color:white;padding:10px 12px;font-size:11px;font-weight:700
+}
+.action-btn:hover{border-color:var(--cyan)}
+.primary{
+ background:linear-gradient(100deg,#7654e9,#168ba9);
+ border:0;color:white;padding:12px 17px;border-radius:8px;font-weight:800;
+ font-size:11px;letter-spacing:1px
+}
+.primary:hover{filter:brightness(1.2)}
+.overlay{
+ position:absolute;inset:0;display:flex;justify-content:center;align-items:center;
+ background:#070a16eF;z-index:5;padding:20px;text-align:center;
+}
+.overlay-box{max-width:440px}
+.big-logo{font-family:Orbitron,sans-serif;font-size:clamp(30px,6vw,52px);font-weight:900;line-height:1.3}
+.big-logo span{color:var(--cyan);text-shadow:0 0 30px #50eaff66}
+.kicker{color:var(--pink);font-size:10px;letter-spacing:4px;margin:13px 0}
+.overlay p{font-size:12px;line-height:1.8;color:#a4b0ca;margin:16px 0 24px}
+.overlay .primary{font-size:12px;padding:14px 26px}
 .hidden{display:none!important}
-footer{text-align:center;color:#626d89;font-size:11px;margin-top:40px;line-height:2}
-@media(max-width:750px){.mission-grid{grid-template-columns:repeat(2,1fr)}.mission:last-child{grid-column:span 2}.features{grid-template-columns:1fr}}
-@media(max-width:450px){.app{padding:18px 12px}.hero{padding:25px 5px}.panel{padding:19px 14px}.signal-buttons button{font-size:23px}.header-right{gap:5px}.pill{padding:8px}}
+.statusline{
+ position:absolute;left:12px;top:12px;z-index:2;
+ background:#080d1bc9;border:1px solid #ffffff1c;border-radius:7px;
+ padding:8px 10px;font-size:10px;color:var(--cyan);pointer-events:none
+}
+.mobile-controls{display:none;gap:8px;justify-content:space-between;margin-top:12px}
+.pad{display:grid;grid-template-columns:repeat(3,43px);gap:4px}
+.pad button,.mobile-action button{
+ width:43px;height:40px;border:1px solid #ffffff25;background:#1a2340;
+ border-radius:8px;color:white;font-weight:bold;touch-action:none
+}
+.pad button:active,.mobile-action button:active{background:#604cc0}
+.mobile-action{display:flex;gap:7px;align-items:end}
+.mobile-action button{width:58px;font-size:10px}
+footer{text-align:center;color:#65708b;font-size:10px;letter-spacing:1px;margin:20px}
+@media(max-width:800px){
+ .game-layout{grid-template-columns:1fr}
+ .sidebar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sidebar .card:last-child{grid-column:span 2}
+ .mobile-controls{display:flex}
+}
+@media(max-width:480px){
+ .app{padding:10px}
+ .brand{font-size:17px}
+ .sidebar{grid-template-columns:1fr}
+ .sidebar .card:last-child{grid-column:auto}
+}
 </style>
 </head>
 <body>
 <div class="app">
+
 <header>
-  <div>
-    <div class="logo">🧠 BRAIN<span>BATTLE</span></div>
-    <div class="version">THE MIND VAULT / VERSION 2.0</div>
-  </div>
-  <div class="header-right">
-    <div class="pill">🏆 BEST <b id="best">0</b></div>
-    <div class="pill">⚡ XP <b id="totalXP">0</b></div>
-  </div>
+ <div>
+  <div class="brand">CYBER <span>HEIST</span></div>
+  <div class="tagline">ZERO HOUR // CLASSIFIED OPERATION</div>
+ </div>
+ <div class="header-right">
+  <div class="stat">LEVEL <strong id="levelStat">01</strong></div>
+  <div class="stat">SCORE <strong id="scoreStat">0000</strong></div>
+  <div class="stat">HEALTH <strong id="healthStat">♥ ♥ ♥</strong></div>
+ </div>
 </header>
 
-<section id="homeScreen">
-  <div class="hero">
-    <div class="orb">🧠</div>
-    <div class="eyebrow">CLASSIFIED MISSION // 001</div>
-    <h1>THE MIND<br><span class="gradient">VAULT</span></h1>
-    <p class="subtitle">A secret digital vault has locked itself. Five unique brain missions stand between you and freedom. Think fast. Decode secrets. Escape the impossible.</p>
-    <button class="btn" onclick="startGame()">ENTER THE VAULT →</button>
-  </div>
+<div class="game-layout">
+ <div>
+  <div class="game-wrap">
+   <canvas id="game" width="960" height="640"></canvas>
+   <div class="statusline" id="status">SYSTEM ONLINE</div>
 
-  <div class="section">
-    <div class="section-title">YOUR FIVE MISSIONS</div>
-    <div class="mission-grid">
-      <div class="mission active"><div class="emoji">📡</div><h3>01 SIGNAL RECALL</h3><p>Remember the secret signal sequence.</p></div>
-      <div class="mission locked"><div class="emoji">🔐</div><h3>02 CODE BREAKER</h3><p>Decode a hidden message.</p></div>
-      <div class="mission locked"><div class="emoji">🕵️</div><h3>03 LOGIC CHAMBER</h3><p>Find the only correct deduction.</p></div>
-      <div class="mission locked"><div class="emoji">🧬</div><h3>04 PATTERN LAB</h3><p>Discover the missing pattern.</p></div>
-      <div class="mission locked"><div class="emoji">🚪</div><h3>05 FINAL ESCAPE</h3><p>Crack the vault's final code.</p></div>
+   <div class="overlay" id="startOverlay">
+    <div class="overlay-box">
+     <div class="kicker">INCOMING TRANSMISSION // 00:00</div>
+     <div class="big-logo">CYBER<br><span>HEIST</span></div>
+     <div class="kicker">ZERO HOUR</div>
+     <p>
+      You are Agent NEO. Infiltrate the facility, steal the encrypted data,
+      avoid security and escape before the system detects you.
+     </p>
+     <button class="primary" id="startBtn">START OPERATION →</button>
+     <p>WASD / ARROWS · E HACK · SPACE EMP</p>
     </div>
-  </div>
+   </div>
 
-  <div class="panel">
-    <div class="section-title">MISSION RULES</div>
-    <div class="features">
-      <div class="feature"><b>❤️ 3 Lives</b><p>Wrong answers cost one life. Protect your chances.</p></div>
-      <div class="feature"><b>⏱ 180 Seconds</b><p>Complete the entire operation before time runs out.</p></div>
-      <div class="feature"><b>⚡ Earn XP</b><p>Every solved mission earns points and raises your rank.</p></div>
+   <div class="overlay hidden" id="pauseOverlay">
+    <div class="overlay-box">
+     <div class="big-logo">MISSION<br><span>PAUSED</span></div>
+     <p>Your operation is on hold.</p>
+     <button class="primary" id="resumeBtn">RESUME GAME</button>
     </div>
-  </div>
-</section>
+   </div>
 
-<section id="gameScreen" class="screen">
-  <div class="game-top">
-    <div class="stat">MISSION <strong id="missionNo">01 / 05</strong></div>
-    <div class="stat">❤️ <strong id="lives">3</strong></div>
-    <div class="stat">⚡ XP <strong id="xp">0</strong></div>
-    <div class="stat">⏱ <strong id="timer">180</strong>s</div>
+   <div class="overlay hidden" id="endOverlay">
+    <div class="overlay-box">
+     <div class="big-logo" id="endTitle">MISSION COMPLETE</div>
+     <p id="endText"></p>
+     <button class="primary" id="nextBtn">CONTINUE →</button>
+    </div>
+   </div>
   </div>
-  <div class="progress"><div id="progressBar"></div></div>
-  <div class="panel">
-    <div class="room-label" id="roomLabel">ROOM 01 // SIGNAL RECALL</div>
-    <h2 id="missionTitle">Remember the signal</h2>
-    <p class="description" id="missionDesc"></p>
-    <div class="challenge" id="challenge"></div>
-    <div class="feedback" id="feedback" aria-live="polite"></div>
-    <button class="btn secondary" onclick="quitGame()">EXIT MISSION</button>
-  </div>
-</section>
 
-<section id="resultScreen" class="screen">
-  <div class="panel result">
-    <div class="result-icon" id="resultIcon">🏆</div>
-    <div class="eyebrow">MISSION REPORT</div>
-    <h2 id="resultTitle">VAULT UNLOCKED!</h2>
-    <div class="result-score" id="finalXP">0</div>
-    <p>EXPERIENCE POINTS</p>
-    <br>
-    <h3 id="rank"></h3>
-    <p id="resultText"></p>
-    <br>
-    <button class="btn" onclick="goHome()">RETURN TO BASE ↗</button>
+  <div class="mobile-controls">
+   <div class="pad">
+    <span></span><button data-key="ArrowUp">▲</button><span></span>
+    <button data-key="ArrowLeft">◀</button><button data-key="ArrowDown">▼</button><button data-key="ArrowRight">▶</button>
+   </div>
+   <div class="mobile-action">
+    <button id="mobileHack">HACK<br>E</button>
+    <button id="mobileEmp">EMP<br>SPACE</button>
+   </div>
   </div>
-</section>
+ </div>
 
-<footer>BRAIN BATTLE 2.0 · THE MIND VAULT<br>Challenge your mind. Unlock your potential.</footer>
+ <aside class="sidebar">
+  <div class="card">
+   <div class="card-title">CURRENT OPERATION</div>
+   <div class="mission-name" id="missionName">THE ENTRY POINT</div>
+   <div class="mission-desc" id="missionDesc">Infiltrate the facility and collect the encrypted data.</div>
+  </div>
+
+  <div class="card">
+   <div class="card-title">MISSION OBJECTIVES</div>
+   <div class="objective"><span>💾 Data chips</span><b id="chipCount">0 / 3</b></div>
+   <div class="objective"><span>🖥 Terminal</span><b id="terminalState">LOCKED</b></div>
+   <div class="objective"><span>🚪 Extraction</span><b id="exitState">LOCKED</b></div>
+  </div>
+
+  <div class="card">
+   <div class="card-title">FIELD INTELLIGENCE</div>
+   <div class="controls">
+    <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> Move<br>
+    <kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> Move<br>
+    <kbd>E</kbd> Hack terminal / interact<br>
+    <kbd>SPACE</kbd> EMP security pulse<br>
+    <kbd>P</kbd> Pause operation
+   </div>
+  </div>
+
+  <div class="card">
+   <div class="card-title">AGENT EQUIPMENT</div>
+   <div class="objective"><span>⚡ EMP charge</span><b id="empState">READY</b></div>
+   <div class="objective"><span>🏅 Best score</span><b id="bestStat">0</b></div>
+   <button class="action-btn" id="restartBtn" style="width:100%;margin-top:13px">↻ RESTART MISSION</button>
+  </div>
+ </aside>
+</div>
+<footer>CYBER HEIST // ZERO HOUR · A NEON STEALTH ADVENTURE</footer>
 </div>
 
 <script>
-const $ = id => document.getElementById(id);
-let mission=0, xp=0, lives=3, seconds=180, clock=null;
-let sequence=[], chosen=[], signalReady=false, busy=false;
+"use strict";
 
-let best=Number(localStorage.getItem("vaultBest")||0);
-let total=Number(localStorage.getItem("vaultXP")||0);
-$("best").textContent=best;
-$("totalXP").textContent=total;
+const canvas=document.getElementById("game");
+const ctx=canvas.getContext("2d");
+const W=canvas.width,H=canvas.height;
+const TILE=40,COLS=24,ROWS=16;
 
-const missions=[
- {title:"Signal Recall",desc:"A security signal is being transmitted. Watch the symbols carefully. When they disappear, repeat the exact sequence in the correct order.",label:"ROOM 01 // SIGNAL RECALL"},
- {title:"Code Breaker",desc:"An intercepted message uses a Caesar cipher. Every letter has moved forward by 3 positions. Decode the message to reveal the secret word.",label:"ROOM 02 // CODE BREAKER"},
- {title:"Logic Chamber",desc:"Three boxes contain one secret key. Only one of the three statements below is true. Use logic to find the correct box.",label:"ROOM 03 // LOGIC CHAMBER"},
- {title:"Pattern Lab",desc:"The vault's pattern system is incomplete. Study the sequence and identify the missing symbol.",label:"ROOM 04 // PATTERN LAB"},
- {title:"Final Escape",desc:"You reached the final vault door. Solve all three clues and enter the three-digit escape code to complete your mission.",label:"ROOM 05 // FINAL ESCAPE"}
+const $=id=>document.getElementById(id);
+
+const levels=[
+ {
+  name:"THE ENTRY POINT",
+  desc:"Enter the research facility. Collect three data chips, hack the terminal and reach the extraction door.",
+  walls:[
+   [5,1,1,5],[5,8,1,6],[9,3,1,4],[9,10,1,4],
+   [13,1,1,5],[13,8,1,6],[17,3,1,4],[17,10,1,4],
+   [3,6,2,1],[7,6,2,1],[11,7,2,1],[15,6,2,1],[19,7,2,1]
+  ],
+  player:[2,2],chips:[[7,2],[11,12],[20,2]],
+  terminal:[20,12],exit:[22,14],
+  guards:[
+   {path:[[8,2],[8,5],[6,5],[6,2]]},
+   {path:[[15,3],[15,7],[19,7],[19,3]]}
+  ],
+  cameras:[[11,2,Math.PI/2],[20,8,Math.PI]]
+ },
+ {
+  name:"THE LASER GRID",
+  desc:"Security has increased. Avoid the guards and red laser beams. Use your EMP wisely.",
+  walls:[
+   [4,1,1,5],[4,8,1,6],[8,2,1,4],[8,10,1,4],
+   [12,1,1,4],[12,8,1,6],[16,2,1,4],[16,10,1,4],
+   [20,1,1,5],[20,9,1,5],
+   [6,6,2,1],[10,6,2,1],[14,6,2,1],[18,7,2,1]
+  ],
+  player:[2,13],chips:[[6,2],[10,12],[18,2]],
+  terminal:[21,7],exit:[22,14],
+  guards:[
+   {path:[[6,3],[7,3],[7,5],[6,5]]},
+   {path:[[10,8],[11,8],[11,13],[10,13]]},
+   {path:[[18,3],[19,3],[19,5],[18,5]]}
+  ],
+  cameras:[[2,3,0],[14,12,Math.PI],[18,12,-Math.PI/2]],
+  lasers:[[6,9,10,9],[14,5,18,5]]
+ },
+ {
+  name:"THE CORE VAULT",
+  desc:"The central vault is heavily protected. Outsmart the patrols, retrieve the data and escape.",
+  walls:[
+   [4,1,1,4],[4,7,1,7],[8,1,1,5],[8,9,1,5],
+   [12,2,1,4],[12,9,1,5],[16,1,1,5],[16,9,1,5],
+   [20,2,1,4],[20,9,1,5],
+   [6,6,2,1],[10,7,2,1],[14,7,2,1],[18,7,2,1],
+   [2,5,1,1],[22,6,1,1]
+  ],
+  player:[2,13],chips:[[6,2],[10,12],[18,2]],
+  terminal:[21,7],exit:[22,14],
+  guards:[
+   {path:[[6,2],[7,2],[7,4],[6,4]]},
+   {path:[[10,10],[11,10],[11,13],[10,13]]},
+   {path:[[18,2],[19,2],[19,5],[18,5]]},
+   {path:[[14,10],[15,10],[15,13],[14,13]]}
+  ],
+  cameras:[[2,2,0],[10,2,Math.PI/2],[14,13,Math.PI],[22,3,Math.PI/2]],
+  lasers:[[6,8,11,8],[14,8,19,8],[9,5,11,5]]
+ }
 ];
 
-function startGame(){
- mission=0;xp=0;lives=3;seconds=180;
- $("homeScreen").style.display="none";
- $("resultScreen").style.display="none";
- $("gameScreen").style.display="block";
- updateHUD();
- clock=setInterval(()=>{
-   seconds--;
-   $("timer").textContent=seconds;
-   if(seconds<=0) finish(false,"Time has run out. The vault has sealed itself.");
- },1000);
- renderMission();
-}
+let levelIndex=0,score=0,health=3;
+let player=null,guards=[],cameras=[],chips=[],walls=[],lasers=[];
+let keys={},running=false,paused=false,ended=false;
+let terminalUnlocked=false,exitUnlocked=false,terminalUsed=false;
+let empTime=0,empCooldown=0,alert=0,alertTimer=0;
+let lastTime=0,gameTime=0,particles=[],message="SYSTEM ONLINE",messageTimer=0;
+let best=Number(localStorage.getItem("cyberBest")||0);
+$("bestStat").textContent=best;
 
-function updateHUD(){
- $("missionNo").textContent=String(mission+1).padStart(2,"0")+" / 05";
- $("lives").textContent="❤️".repeat(lives)+"🖤".repeat(3-lives);
- $("xp").textContent=xp;
- $("progressBar").style.width=(mission/5*100)+"%";
-}
+function rect(x,y,w,h){return{x:x*TILE,y:y*TILE,w:w*TILE,h:h*TILE}}
+function center(pos){return{x:(pos[0]+.5)*TILE,y:(pos[1]+.5)*TILE}}
 
-function setup(title,desc){
- const m=missions[mission];
- $("roomLabel").textContent=m.label;
- $("missionTitle").textContent=title||m.title;
- $("missionDesc").textContent=desc||m.desc;
- $("feedback").textContent="";
- $("challenge").innerHTML="";
- updateHUD();
-}
-
-function renderMission(){
- if(mission===0) signalMission();
- if(mission===1) cipherMission();
- if(mission===2) logicMission();
- if(mission===3) patternMission();
- if(mission===4) finalMission();
-}
-
-function signalMission(){
- setup();
- sequence=["🔴","🔵","🟢","🟡"];
- chosen=[];
- signalReady=false;
- const area=$("challenge");
- area.innerHTML='<div class="room-label">TRANSMITTING SECURITY SIGNAL...</div><div class="big-symbols" id="signalDisplay">● ● ● ●</div><p style="text-align:center;color:#9ca5bd;font-size:12px" id="signalHint">Memorise the sequence!</p>';
- let i=0;
- const display=$("signalDisplay");
- const show=()=>{
-  display.textContent=sequence.slice(0,i+1).join("  ");
-  i++;
-  if(i<sequence.length)setTimeout(show,850);
-  else setTimeout(()=>{
-    display.textContent="❔  ❔  ❔  ❔";
-    $("signalHint").textContent="Now repeat the sequence in order.";
-    signalReady=true;
-    drawSignalButtons();
-  },1000);
- };
- setTimeout(show,500);
-}
-
-function drawSignalButtons(){
- const area=$("challenge");
- const row=document.createElement("div");
- row.className="signal-buttons";
- ["🔴","🔵","🟢","🟡"].forEach(symbol=>{
-  const b=document.createElement("button");
-  b.textContent=symbol;
-  b.onclick=()=>{
-   if(!signalReady||busy)return;
-   chosen.push(symbol);
-   $("signalHint").textContent="Your sequence: "+chosen.join(" ");
-   if(chosen.length===sequence.length){
-    signalReady=false;
-    if(chosen.every((x,i)=>x===sequence[i]))success("Perfect memory! Signal accepted.");
-    else fail("Incorrect signal. The security system detected an error.");
-   }
-  };
-  row.appendChild(b);
+function loadLevel(index){
+ levelIndex=index;
+ const l=levels[index];
+ walls=l.walls.map(a=>rect(...a));
+ chips=l.chips.map(p=>({x:(p[0]+.5)*TILE,y:(p[1]+.5)*TILE,got:false}));
+ const start=center(l.player);
+ player={x:start.x,y:start.y,r:11,speed:175,dir:0};
+ guards=l.guards.map(g=>{
+  const pts=g.path.map(center);
+  return{x:pts[0].x,y:pts[0].y,pts,at:1,speed:65+index*12,dir:0,stun:0,alert:false};
  });
- area.appendChild(row);
+ cameras=l.cameras.map(c=>({x:(c[0]+.5)*TILE,y:(c[1]+.5)*TILE,angle:c[2],base:c[2],range:220,disabled:0}));
+ lasers=l.lasers||[];
+ terminalUnlocked=false;exitUnlocked=false;terminalUsed=false;
+ empTime=0;empCooldown=0;alert=0;alertTimer=0;
+ particles=[];
+ health=3;
+ $("missionName").textContent=l.name;
+ $("missionDesc").textContent=l.desc;
+ updateUI();
+ showMessage("INFILTRATION STARTED");
 }
 
-function cipherMission(){
- setup();
- $("challenge").innerHTML=`
- <div style="text-align:center">
- <div style="font-size:11px;color:#9ca5bd;letter-spacing:2px">INTERCEPTED MESSAGE</div>
- <div style="font-size:42px;font-weight:900;letter-spacing:10px;color:#4de4ef;margin:22px 0">FDW</div>
- <p style="font-size:12px;color:#9ca5bd">HINT: Move every letter BACK by 3 positions.</p>
- <input class="code-input" id="cipherAnswer" maxlength="10" placeholder="ENTER DECODED WORD" autocomplete="off">
- <button class="btn" id="cipherSubmit">DECODE MESSAGE</button>
- </div>`;
- $("cipherSubmit").onclick=()=>{
-  const val=$("cipherAnswer").value.trim().toUpperCase();
-  if(val==="CAT")success("Message decoded! Access granted.");
-  else fail("Wrong decoding. Check the letter shift and try again.");
- };
- $("cipherAnswer").addEventListener("keydown",e=>{if(e.key==="Enter")$("cipherSubmit").click()});
+function updateUI(){
+ $("levelStat").textContent=String(levelIndex+1).padStart(2,"0");
+ $("scoreStat").textContent=String(score).padStart(4,"0");
+ $("healthStat").textContent="♥ ".repeat(health).trim()||"NONE";
+ $("chipCount").textContent=chips.filter(c=>c.got).length+" / 3";
+ $("terminalState").textContent=terminalUnlocked?"HACKED":"LOCKED";
+ $("exitState").textContent=exitUnlocked?"OPEN":"LOCKED";
+ $("empState").textContent=empCooldown>0?empCooldown.toFixed(1)+"s": "READY";
+ $("bestStat").textContent=best;
 }
 
-function logicMission(){
- setup();
- $("challenge").innerHTML=`
- <div style="display:grid;gap:12px">
- <div class="feature"><b style="color:#ff7777">🔴 RED BOX</b><p>"The key is not in this box."</p></div>
- <div class="feature"><b style="color:#66c9ff">🔵 BLUE BOX</b><p>"The key is in the red box."</p></div>
- <div class="feature"><b style="color:#6ee7a7">🟢 GREEN BOX</b><p>"The key is not in the blue box."</p></div>
- <p style="color:#4de4ef;font-size:13px">Exactly ONE statement is true. Where is the key?</p>
- <div class="options" id="logicOptions">
- <button class="option">🔴 Red</button>
- <button class="option">🔵 Blue</button>
- <button class="option">🟢 Green</button>
- <button class="option">⚫ None</button>
- </div></div>`;
- [...$("logicOptions").children].forEach((b,i)=>b.onclick=()=>i===1?success("Excellent deduction! The blue box holds the key."):fail("Not quite! Test each box against all three statements."));
+function showMessage(text,duration=2){
+ message=text;messageTimer=duration;$("status").textContent=text;
 }
 
-function patternMission(){
- setup();
- $("challenge").innerHTML=`
- <div style="text-align:center">
- <div style="font-size:12px;color:#9ca5bd;letter-spacing:2px">COMPLETE THE SEQUENCE</div>
- <div class="big-symbols">🔺 🔵 🔺 🔵 🔺 ❓</div>
- <div class="options">
- <button class="option">🔺 Triangle</button>
- <button class="option">🔵 Circle</button>
- <button class="option">🟩 Square</button>
- <button class="option">⭐ Star</button>
- </div></div>`;
- [...$("challenge").querySelectorAll(".option")].forEach((b,i)=>b.onclick=()=>i===1?success("Pattern identified! The system is stabilised."):fail("Pattern mismatch. Observe the alternating shapes."));
+function circleRect(x,y,r,b){
+ const nx=Math.max(b.x,Math.min(x,b.x+b.w));
+ const ny=Math.max(b.y,Math.min(y,b.y+b.h));
+ return (x-nx)**2+(y-ny)**2<r*r;
 }
 
-function finalMission(){
- setup();
- $("challenge").innerHTML=`
- <div style="text-align:center">
- <div style="font-size:62px">🚪</div>
- <div class="room-label">FINAL SECURITY PROTOCOL</div>
- <div class="feature" style="text-align:left;margin:12px 0">
- <p>CLUE 1: Number of sides of a triangle.</p>
- <p>CLUE 2: Number of letters in the word TEN.</p>
- <p>CLUE 3: What is 2 + 2?</p>
- </div>
- <p style="color:#4de4ef;font-size:13px">Combine the answers to create a three-digit code.</p>
- <input class="code-input" id="finalAnswer" maxlength="3" inputmode="numeric" placeholder="_ _ _">
- <button class="btn" id="finalSubmit">UNLOCK THE VAULT</button>
- </div>`;
- $("finalSubmit").onclick=()=>{
-  if($("finalAnswer").value.trim()==="334")success("The vault is unlocked! You escaped!");
-  else fail("Incorrect code. Recheck all three clues.");
- };
- $("finalAnswer").addEventListener("keydown",e=>{if(e.key==="Enter")$("finalSubmit").click()});
+function blocked(x,y,r){
+ if(x<r||y<r||x>W-r||y>H-r)return true;
+ return walls.some(b=>circleRect(x,y,r,b));
 }
 
-function success(message){
- if(busy)return;
- busy=true;
- const reward=[20,25,30,35,50][mission];
- xp+=reward;
- $("feedback").textContent="✓ "+message+"  +"+reward+" XP";
- updateHUD();
- setTimeout(()=>{
-  busy=false;
-  mission++;
-  if(mission>=5)finish(true,"All five missions completed. You escaped the Mind Vault!");
-  else renderMission();
- },1300);
+function movePlayer(dx,dy,dt){
+ const len=Math.hypot(dx,dy);
+ if(!len)return;
+ dx/=len;dy/=len;
+ const step=player.speed*dt;
+ let nx=player.x+dx*step;
+ if(!blocked(nx,player.y,player.r))player.x=nx;
+ let ny=player.y+dy*step;
+ if(!blocked(player.x,ny,player.r))player.y=ny;
+ player.dir=Math.atan2(dy,dx);
 }
 
-function fail(message){
- if(busy)return;
- lives--;
- $("feedback").textContent="✕ "+message;
- updateHUD();
- if(lives<=0){
-  busy=true;
-  setTimeout(()=>finish(false,"You ran out of lives. The vault remains locked."),900);
+function segmentClear(x1,y1,x2,y2){
+ const d=Math.hypot(x2-x1,y2-y1);
+ const steps=Math.ceil(d/10);
+ for(let i=1;i<steps;i++){
+  const t=i/steps;
+  if(walls.some(b=>circleRect(x1+(x2-x1)*t,y1+(y2-y1)*t,2,b)))return false;
+ }
+ return true;
+}
+
+function visible(source,target,range,angle,halfAngle){
+ const dx=target.x-source.x,dy=target.y-source.y;
+ const d=Math.hypot(dx,dy);
+ if(d>range)return false;
+ if(Math.abs(Math.atan2(Math.sin(Math.atan2(dy,dx)-angle),Math.cos(Math.atan2(dy,dx)-angle)))>halfAngle)return false;
+ return segmentClear(source.x,source.y,target.x,target.y);
+}
+
+function interact(){
+ if(!running||paused||ended)return;
+ const d=Math.hypot(player.x-(levels[levelIndex].terminal[0]+.5)*TILE,
+                    player.y-(levels[levelIndex].terminal[1]+.5)*TILE);
+ if(d<58){
+  if(chips.some(c=>!c.got)){
+   showMessage("ACCESS DENIED // COLLECT ALL 3 CHIPS");
+   return;
+  }
+  if(!terminalUnlocked){
+   terminalUnlocked=true;
+   terminalUsed=true;
+   score+=250;
+   showMessage("TERMINAL HACKED // EXIT UNLOCKED");
+   createBurst(player.x,player.y,"#50eaff",25);
+   updateUI();
+  }else showMessage("TERMINAL ALREADY HACKED");
+  return;
+ }
+ showMessage("MOVE CLOSER TO THE TERMINAL");
+}
+
+function useEMP(){
+ if(!running||paused||ended||empCooldown>0)return;
+ empCooldown=9;empTime=2.5;
+ showMessage("EMP PULSE ACTIVATED!");
+ createBurst(player.x,player.y,"#50eaff",35);
+ guards.forEach(g=>{
+  if(Math.hypot(g.x-player.x,g.y-player.y)<190)g.stun=2.5;
+ });
+ cameras.forEach(c=>{
+  if(Math.hypot(c.x-player.x,c.y-player.y)<220)c.disabled=3;
+ });
+}
+
+function createBurst(x,y,color,count){
+ for(let i=0;i<count;i++){
+  const a=Math.random()*Math.PI*2,s=35+Math.random()*150;
+  particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:.4+Math.random()*.7,color});
  }
 }
 
-function finish(won,message){
- clearInterval(clock);
- busy=false;
- $("gameScreen").style.display="none";
- $("resultScreen").style.display="block";
- const newBest=Math.max(best,xp);
- localStorage.setItem("vaultBest",newBest);
- localStorage.setItem("vaultXP",total+xp);
- $("best").textContent=newBest;
- $("totalXP").textContent=total+xp;
- best=newBest;total+=xp;
- $("resultIcon").textContent=won?"🏆":"🔒";
- $("resultTitle").textContent=won?"VAULT UNLOCKED!":"MISSION FAILED";
- $("finalXP").textContent=xp;
- $("resultText").textContent=message;
- $("rank").textContent=won?"👑 RANK: MASTER MIND":xp>=40?"⚡ RANK: SMART THINKER":"🌱 RANK: ROOKIE";
- $("progressBar").style.width=(mission/5*100)+"%";
-}
-
-function quitGame(){
- if(confirm("Leave this mission? Your current progress will end.")){
-  finish(false,"You left the mission before completing the vault.");
+function damage(){
+ if(!running||ended||paused)return;
+ health--;
+ alert=0;alertTimer=0;
+ createBurst(player.x,player.y,"#ff4eac",20);
+ if(health<=0){
+  finish(false,"Your agent was captured. Security has sealed the facility.");
+ }else{
+  player.x=(levels[levelIndex].player[0]+.5)*TILE;
+  player.y=(levels[levelIndex].player[1]+.5)*TILE;
+  guards.forEach(g=>g.alert=false);
+  showMessage("DETECTED! HEALTH LOST!");
+  updateUI();
  }
 }
 
-function goHome(){
- clearInterval(clock);
- busy=false;
- $("resultScreen").style.display="none";
- $("gameScreen").style.display="none";
- $("homeScreen").style.display="block";
- $("best").textContent=localStorage.getItem("vaultBest")||0;
- $("totalXP").textContent=localStorage.getItem("vaultXP")||0;
+function finish(won,text){
+ ended=true;running=false;
+ $("endOverlay").classList.remove("hidden");
+ $("endTitle").textContent=won?"MISSION COMPLETE":"AGENT COMPROMISED";
+ $("endText").textContent=text+"  Score: "+score;
+ if(won&&score>best){
+  best=score;localStorage.setItem("cyberBest",best);
+ }
+ $("bestStat").textContent=best;
+ $("nextBtn").textContent=won?(levelIndex===2?"PLAY AGAIN →":"NEXT MISSION →"):"RETRY MISSION ↻";
 }
+
+function completeLevel(){
+ score+=500+health*100;
+ updateUI();
+ finish(true,"Extraction successful. Encrypted data secured.");
+}
+
+function update(dt){
+ if(!running||paused||ended)return;
+ gameTime+=dt;
+ if(empCooldown>0)empCooldown=Math.max(0,empCooldown-dt);
+ if(empTime>0)empTime-=dt;
+ if(messageTimer>0)messageTimer-=dt;
+ if(alertTimer>0)alertTimer-=dt;
+ else alert=Math.max(0,alert-dt*10);
+
+ let dx=0,dy=0;
+ if(keys.w||keys.ArrowUp)dy--;
+ if(keys.s||keys.ArrowDown)dy++;
+ if(keys.a||keys.ArrowLeft)dx--;
+ if(keys.d||keys.ArrowRight)dx++;
+ movePlayer(dx,dy,dt);
+
+ // Collect data chips
+ chips.forEach(c=>{
+  if(!c.got&&Math.hypot(player.x-c.x,player.y-c.y)<23){
+   c.got=true;score+=100;
+   showMessage("DATA CHIP COLLECTED +100");
+   createBurst(c.x,c.y,"#50eaff",12);
+   updateUI();
+  }
+ });
+
+ // Terminal and extraction
+ const l=levels[levelIndex];
+ const tx=(l.terminal[0]+.5)*TILE,ty=(l.terminal[1]+.5)*TILE;
+ if(Math.hypot(player.x-tx,player.y-ty)<43&&!terminalUnlocked)
+  $("status").textContent="PRESS E TO HACK TERMINAL";
+
+ const ex=(l.exit[0]+.5)*TILE,ey=(l.exit[1]+.5)*TILE;
+ if(Math.hypot(player.x-ex,player.y-ey)<22){
+  if(exitUnlocked)completeLevel();
+  else showMessage("EXIT LOCKED // HACK TERMINAL FIRST");
+ }
+
+ // Guards follow patrol routes and detect the player
+ guards.forEach(g=>{
+  if(g.stun>0){g.stun-=dt;g.alert=false;return;}
+  const target=g.pts[g.at];
+  const vx=target.x-g.x,vy=target.y-g.y;
+  const d=Math.hypot(vx,vy);
+  if(d<5)g.at=(g.at+1)%g.pts.length;
+  else{
+   g.x+=vx/d*g.speed*dt;
+   g.y+=vy/d*g.speed*dt;
+   g.dir=Math.atan2(vy,vx);
+  }
+  if(visible(g,player,210+levelIndex*18,g.dir,.55)){
+   g.alert=true;alert=100;alertTimer=1.8;
+   if(Math.hypot(g.x-player.x,g.y-player.y)<23)damage();
+  }else g.alert=false;
+ });
+
+ // Security cameras
+ cameras.forEach(c=>{
+  if(c.disabled>0){c.disabled-=dt;return;}
+  c.angle=c.base+Math.sin(gameTime*1.15+c.base)*.85;
+  if(visible(c,player,c.range,c.angle,.42)){
+   alert=100;alertTimer=1.8;
+   if(Math.hypot(c.x-player.x,c.y-player.y)<18)damage();
+  }
+ });
+
+ // Laser barriers
+ lasers.forEach(laser=>{
+  const [x1,y1,x2,y2]=laser;
+  const a={x:(x1+.5)*TILE,y:(y1+.5)*TILE};
+  const b={x:(x2+.5)*TILE,y:(y2+.5)*TILE};
+  if(empTime<=0&&pointSegmentDistance(player.x,player.y,a,b)<12){
+   damage();
+  }
+ });
+
+ particles.forEach(p=>{
+  p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt;
+ });
+ particles=particles.filter(p=>p.life>0);
+ updateUI();
+}
+
+function pointSegmentDistance(px,py,a,b){
+ const dx=b.x-a.x,dy=b.y-a.y;
+ const t=Math.max(0,Math.min(1,((px-a.x)*dx+(py-a.y)*dy)/(dx*dx+dy*dy||1)));
+ return Math.hypot(px-a.x-t*dx,py-a.y-t*dy);
+}
+
+function drawFloor(){
+ ctx.fillStyle="#0a1020";ctx.fillRect(0,0,W,H);
+ for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){
+  ctx.fillStyle=(x+y)%2?"#0d1628":"#0b1323";
+  ctx.fillRect(x*TILE,y*TILE,TILE,TILE);
+  ctx.strokeStyle="#24314a55";ctx.strokeRect(x*TILE,y*TILE,TILE,TILE);
+ }
+}
+
+function drawWalls(){
+ walls.forEach(b=>{
+  ctx.fillStyle="#202b43";ctx.fillRect(b.x,b.y,b.w,b.h);
+  ctx.strokeStyle="#455778";ctx.lineWidth=2;ctx.strokeRect(b.x+2,b.y+2,b.w-4,b.h-4);
+  ctx.fillStyle="#50eaff";ctx.fillRect(b.x+5,b.y+5,4,4);
+ });
+}
+
+function drawVision(source,range,angle,half,color){
+ ctx.save();ctx.beginPath();
+ ctx.moveTo(source.x,source.y);
+ ctx.arc(source.x,source.y,range,angle-half,angle+half);
+ ctx.closePath();ctx.fillStyle=color;ctx.fill();ctx.restore();
+}
+
+function drawSecurity(){
+ guards.forEach(g=>{
+  if(g.stun<=0)drawVision(g,210+levelIndex*18,g.dir,.55,g.alert?"#ff315533":"#ff4eac1a");
+ });
+ cameras.forEach(c=>{
+  if(c.disabled<=0)drawVision(c,c.range,c.angle,.42,"#ff31551c");
+ });
+ lasers.forEach(l=>{
+  if(empTime>0)return;
+  const [x1,y1,x2,y2]=l;
+  const x=(x1+.5)*TILE,y=(y1+.5)*TILE;
+  const xx=(x2+.5)*TILE,yy=(y2+.5)*TILE;
+  ctx.save();ctx.shadowBlur=15;ctx.shadowColor="#ff3155";
+  ctx.strokeStyle="#ff3155";ctx.lineWidth=3;
+  ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(xx,yy);ctx.stroke();
+  ctx.restore();
+ });
+ cameras.forEach(c=>{
+  ctx.save();ctx.translate(c.x,c.y);ctx.rotate(c.angle);
+  ctx.fillStyle=c.disabled>0?"#64748b":"#ff5578";
+  ctx.fillRect(-9,-7,18,14);
+  ctx.fillStyle="#ffffff";ctx.fillRect(2,-3,6,6);
+  ctx.restore();
+ });
+}
+
+function drawItems(){
+ chips.forEach(c=>{
+  if(c.got)return;
+  const pulse=1+Math.sin(gameTime*5)*.13;
+  ctx.save();ctx.translate(c.x,c.y);ctx.scale(pulse,pulse);
+  ctx.shadowBlur=20;ctx.shadowColor="#50eaff";
+  ctx.fillStyle="#50eaff";ctx.fillRect(-9,-11,18,22);
+  ctx.fillStyle="#10283b";ctx.fillRect(-5,-6,10,12);
+  ctx.restore();
+ });
+ const l=levels[levelIndex];
+ const tx=(l.terminal[0]+.5)*TILE,ty=(l.terminal[1]+.5)*TILE;
+ ctx.save();ctx.shadowBlur=17;ctx.shadowColor="#a78bfa";
+ ctx.fillStyle=terminalUnlocked?"#39e8ad":"#9d73ff";
+ ctx.fillRect(tx-14,ty-15,28,30);
+ ctx.fillStyle="#10182d";ctx.fillRect(tx-9,ty-9,18,14);
+ ctx.fillStyle="white";ctx.font="9px Orbitron";ctx.textAlign="center";
+ ctx.fillText("E",tx,ty+22);ctx.restore();
+
+ const ex=(l.exit[0]+.5)*TILE,ey=(l.exit[1]+.5)*TILE;
+ ctx.save();ctx.shadowBlur=20;ctx.shadowColor=exitUnlocked?"#4ceaa0":"#ff4eac";
+ ctx.fillStyle=exitUnlocked?"#176e54":"#5d2347";
+ ctx.fillRect(ex-15,ey-20,30,40);
+ ctx.strokeStyle=exitUnlocked?"#4ceaa0":"#ff4eac";
+ ctx.lineWidth=3;ctx.strokeRect(ex-15,ey-20,30,40);
+ ctx.fillStyle="white";ctx.font="8px Orbitron";ctx.textAlign="center";
+ ctx.fillText("EXIT",ex,ey+3);ctx.restore();
+}
+
+function drawPlayer(){
+ if(!player)return;
+ ctx.save();ctx.translate(player.x,player.y);ctx.rotate(player.dir);
+ ctx.shadowBlur=22;ctx.shadowColor="#50eaff";
+ ctx.fillStyle="#50eaff";
+ ctx.beginPath();ctx.moveTo(15,0);ctx.lineTo(-9,-10);ctx.lineTo(-5,0);ctx.lineTo(-9,10);ctx.closePath();ctx.fill();
+ ctx.fillStyle="#ffffff";ctx.beginPath();ctx.arc(2,0,3,0,Math.PI*2);ctx.fill();
+ ctx.restore();
+ if(empTime>0){
+  ctx.beginPath();ctx.arc(player.x,player.y,(2.5-empTime)*85,0,Math.PI*2);
+  ctx.strokeStyle="#50eaff";ctx.lineWidth=3;ctx.stroke();
+ }
+}
+
+function drawGuards(){
+ guards.forEach(g=>{
+  ctx.save();ctx.translate(g.x,g.y);
+  ctx.shadowBlur=12;ctx.shadowColor=g.stun>0?"#50eaff":"#ff4eac";
+  ctx.fillStyle=g.stun>0?"#50eaff":g.alert?"#ff3155":"#ff4eac";
+  ctx.beginPath();ctx.arc(0,0,12,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle="#ffffff";ctx.fillRect(-4,-3,8,6);
+  ctx.restore();
+ });
+}
+
+function draw(){
+ drawFloor();drawSecurity();drawWalls();drawItems();drawGuards();drawPlayer();
+ particles.forEach(p=>{
+  ctx.globalAlpha=Math.max(0,p.life);
+  ctx.fillStyle=p.color;ctx.fillRect(p.x,p.y,4,4);
+ });
+ ctx.globalAlpha=1;
+ if(alert>0){
+  ctx.fillStyle="#ff3155";ctx.font="bold 12px Orbitron";ctx.textAlign="right";
+  ctx.fillText("⚠ SECURITY ALERT",W-18,25);
+ }
+ if(!terminalUnlocked){
+  ctx.fillStyle="#9aabc9";ctx.font="11px Inter";ctx.textAlign="center";
+  ctx.fillText("COLLECT ALL DATA CHIPS TO ENABLE TERMINAL",W/2,H-14);
+ }
+}
+
+function loop(t){
+ const dt=Math.min((t-lastTime)/1000||0,.04);
+ lastTime=t;
+ update(dt);
+ draw();
+ requestAnimationFrame(loop);
+}
+
+function begin(){
+ $("startOverlay").classList.add("hidden");
+ $("endOverlay").classList.add("hidden");
+ $("pauseOverlay").classList.add("hidden");
+ score=0;loadLevel(0);
+ running=true;paused=false;ended=false;
+}
+
+function nextLevel(){
+ $("endOverlay").classList.add("hidden");
+ if(levelIndex<2){
+  loadLevel(levelIndex+1);
+  running=true;ended=false;paused=false;
+ }else{
+  levelIndex=0;
+  begin();
+ }
+}
+
+function togglePause(){
+ if(!running||ended)return;
+ paused=!paused;
+ $("pauseOverlay").classList.toggle("hidden",!paused);
+}
+
+function restart(){
+ $("endOverlay").classList.add("hidden");
+ $("pauseOverlay").classList.add("hidden");
+ score=0;loadLevel(levelIndex);
+ running=true;paused=false;ended=false;
+}
+
+window.addEventListener("keydown",e=>{
+ const k=e.key.length===1?e.key.toLowerCase():e.key;
+ if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," "].includes(e.key))e.preventDefault();
+ keys[k]=true;
+ if(k==="e")interact();
+ if(k===" "){useEMP();}
+ if(k==="p")togglePause();
+});
+window.addEventListener("keyup",e=>{
+ const k=e.key.length===1?e.key.toLowerCase():e.key;
+ keys[k]=false;
+});
+window.addEventListener("blur",()=>{keys={};if(running&&!paused)togglePause()});
+
+$("startBtn").onclick=begin;
+$("resumeBtn").onclick=togglePause;
+$("nextBtn").onclick=()=>{
+ if(ended&&$("endTitle").textContent==="MISSION COMPLETE")nextLevel();
+ else restart();
+};
+$("restartBtn").onclick=restart;
+$("mobileHack").onclick=interact;
+$("mobileEmp").onclick=useEMP;
+
+document.querySelectorAll("[data-key]").forEach(b=>{
+ const k=b.dataset.key;
+ b.addEventListener("pointerdown",e=>{e.preventDefault();keys[k]=true});
+ ["pointerup","pointerleave","pointercancel"].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false));
+});
+
+loadLevel(0);
+requestAnimationFrame(loop);
 </script>
 </body>
 </html>
