@@ -4,208 +4,121 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cyber Heist: Zero Hour</title>
+<title>CYBER HEIST | ZERO HOUR</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
-
-:root {
-  --cyan:#50eaff;
-  --purple:#a78bfa;
-  --pink:#ff4eac;
-  --bg:#080b17;
-  --panel:#11182a;
-  --muted:#8997b5;
-}
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;600;700;800&display=swap');
 *{box-sizing:border-box}
-body{
- margin:0;background:var(--bg);color:white;
- font-family:Inter,Arial,sans-serif;
- min-height:100vh;
- background-image:radial-gradient(ellipse at 50% 0%,#28205b55,transparent 55%);
-}
-button{font:inherit;cursor:pointer}
+body{margin:0;background:#070b16;color:#fff;font-family:Inter,Arial;min-height:100vh}
+button{cursor:pointer;font:inherit}
 .app{max-width:1200px;margin:auto;padding:18px}
-header{
- display:flex;justify-content:space-between;align-items:center;
- gap:15px;margin-bottom:17px;flex-wrap:wrap
-}
-.brand{font-family:Orbitron,sans-serif;font-size:21px;font-weight:900;letter-spacing:1px}
-.brand span{color:var(--cyan)}
-.tagline{font-size:9px;letter-spacing:3px;color:var(--purple);margin-top:5px}
-.header-right{display:flex;gap:8px;flex-wrap:wrap}
-.stat{
- background:#151d31;border:1px solid #ffffff16;border-radius:9px;
- padding:9px 13px;font-size:11px;color:#aab7d2
-}
-.stat strong{color:var(--cyan);margin-left:5px}
-.game-layout{display:grid;grid-template-columns:minmax(0,1fr) 245px;gap:14px}
-.game-wrap{
- position:relative;background:#080d1b;border:1px solid #343b60;
- border-radius:14px;overflow:hidden;box-shadow:0 0 45px #5a44bd17;
-}
-canvas{display:block;width:100%;height:auto;aspect-ratio:3/2;image-rendering:auto}
-.sidebar{display:flex;flex-direction:column;gap:12px}
-.card{
- background:linear-gradient(145deg,#151d32,#0f1424);
- border:1px solid #ffffff15;border-radius:12px;padding:16px
-}
-.card-title{font-family:Orbitron,sans-serif;font-size:10px;letter-spacing:2px;color:var(--cyan);margin-bottom:13px}
-.mission-name{font-weight:800;font-size:15px;margin-bottom:8px}
-.mission-desc{font-size:11px;line-height:1.7;color:var(--muted)}
-.objective{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #ffffff12;font-size:11px}
-.objective:last-child{border:0}
-.objective b{color:var(--cyan)}
-.controls{font-size:11px;color:var(--muted);line-height:2}
-kbd{background:#27314a;border:1px solid #495474;border-radius:4px;padding:3px 6px;color:white;font-size:10px}
-.action-btn{
- border:1px solid #ffffff20;border-radius:8px;background:#1b2641;
- color:white;padding:10px 12px;font-size:11px;font-weight:700
-}
-.action-btn:hover{border-color:var(--cyan)}
-.primary{
- background:linear-gradient(100deg,#7654e9,#168ba9);
- border:0;color:white;padding:12px 17px;border-radius:8px;font-weight:800;
- font-size:11px;letter-spacing:1px
-}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:15px}
+.logo{font:900 23px Orbitron;color:#fff}
+.logo span{color:#4eeaff}
+.sub{font:10px Orbitron;color:#a78bfa;letter-spacing:3px;margin-top:6px}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.stat,.panel{background:#111a2d;border:1px solid #283750;border-radius:10px;padding:12px}
+.stat{font-size:11px;color:#9eabc6}
+.stat b{color:#50eaff;margin-left:5px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 245px;gap:14px}
+.game{position:relative;overflow:hidden;border:1px solid #344568;border-radius:12px;background:#080e1c}
+canvas{width:100%;height:auto;display:block;aspect-ratio:3/2}
+.overlay{position:absolute;inset:0;background:#070b16ee;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;z-index:3}
+.hide{display:none!important}
+.overlaybox{max-width:450px}
+.heading{font:900 clamp(30px,6vw,55px) Orbitron;line-height:1.3}
+.heading span{color:#50eaff;text-shadow:0 0 25px #50eaff66}
+.kicker{color:#ff4eac;font:11px Orbitron;letter-spacing:3px;margin:14px}
+.overlay p{font-size:12px;color:#aab7d0;line-height:1.8}
+.primary{border:0;border-radius:7px;padding:14px 22px;color:white;font-weight:800;background:linear-gradient(100deg,#754bea,#087eaa);letter-spacing:1px}
 .primary:hover{filter:brightness(1.2)}
-.overlay{
- position:absolute;inset:0;display:flex;justify-content:center;align-items:center;
- background:#070a16eF;z-index:5;padding:20px;text-align:center;
-}
-.overlay-box{max-width:440px}
-.big-logo{font-family:Orbitron,sans-serif;font-size:clamp(30px,6vw,52px);font-weight:900;line-height:1.3}
-.big-logo span{color:var(--cyan);text-shadow:0 0 30px #50eaff66}
-.kicker{color:var(--pink);font-size:10px;letter-spacing:4px;margin:13px 0}
-.overlay p{font-size:12px;line-height:1.8;color:#a4b0ca;margin:16px 0 24px}
-.overlay .primary{font-size:12px;padding:14px 26px}
-.hidden{display:none!important}
-.statusline{
- position:absolute;left:12px;top:12px;z-index:2;
- background:#080d1bc9;border:1px solid #ffffff1c;border-radius:7px;
- padding:8px 10px;font-size:10px;color:var(--cyan);pointer-events:none
-}
-.mobile-controls{display:none;gap:8px;justify-content:space-between;margin-top:12px}
-.pad{display:grid;grid-template-columns:repeat(3,43px);gap:4px}
-.pad button,.mobile-action button{
- width:43px;height:40px;border:1px solid #ffffff25;background:#1a2340;
- border-radius:8px;color:white;font-weight:bold;touch-action:none
-}
-.pad button:active,.mobile-action button:active{background:#604cc0}
-.mobile-action{display:flex;gap:7px;align-items:end}
-.mobile-action button{width:58px;font-size:10px}
-footer{text-align:center;color:#65708b;font-size:10px;letter-spacing:1px;margin:20px}
-@media(max-width:800px){
- .game-layout{grid-template-columns:1fr}
- .sidebar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
- .sidebar .card:last-child{grid-column:span 2}
- .mobile-controls{display:flex}
-}
-@media(max-width:480px){
- .app{padding:10px}
- .brand{font-size:17px}
- .sidebar{grid-template-columns:1fr}
- .sidebar .card:last-child{grid-column:auto}
-}
+.sidebar{display:flex;flex-direction:column;gap:12px}
+.panel h3{font:11px Orbitron;color:#50eaff;letter-spacing:2px;margin:0 0 13px}
+.mission{font-weight:800;font-size:15px;margin-bottom:8px}
+.desc{font-size:11px;color:#a1aec8;line-height:1.7}
+.item{display:flex;justify-content:space-between;border-bottom:1px solid #ffffff17;padding:10px 0;font-size:11px}
+.item:last-child{border:0}
+.item b{color:#50eaff}
+.controls{font-size:11px;color:#a1aec8;line-height:2.3}
+kbd{background:#27334d;border:1px solid #526080;padding:3px 6px;border-radius:4px;color:white}
+.action{width:100%;padding:10px;background:#1c2943;color:white;border:1px solid #405071;border-radius:7px;margin-top:10px;font-size:11px}
+#status{position:absolute;top:12px;left:12px;background:#07101ddd;border:1px solid #50eaff55;padding:8px;border-radius:6px;color:#50eaff;font-size:10px;z-index:1}
+.mobile{display:none;justify-content:space-between;margin-top:12px}
+.pad{display:grid;grid-template-columns:repeat(3,44px);gap:4px}
+.pad button,.actions button{height:42px;width:44px;background:#1b2945;color:white;border:1px solid #405071;border-radius:7px;touch-action:none}
+.actions{display:flex;gap:7px;align-items:end}
+.actions button{width:60px;font-size:10px}
+footer{text-align:center;font-size:10px;color:#67738e;margin:20px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.sidebar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar .panel:last-child{grid-column:span 2}.mobile{display:flex}}
+@media(max-width:480px){.sidebar{grid-template-columns:1fr}.sidebar .panel:last-child{grid-column:auto}.app{padding:10px}}
 </style>
 </head>
 <body>
 <div class="app">
-
 <header>
- <div>
-  <div class="brand">CYBER <span>HEIST</span></div>
-  <div class="tagline">ZERO HOUR // CLASSIFIED OPERATION</div>
- </div>
- <div class="header-right">
-  <div class="stat">LEVEL <strong id="levelStat">01</strong></div>
-  <div class="stat">SCORE <strong id="scoreStat">0000</strong></div>
-  <div class="stat">HEALTH <strong id="healthStat">♥ ♥ ♥</strong></div>
+ <div><div class="logo">CYBER <span>HEIST</span></div><div class="sub">ZERO HOUR // CLASSIFIED OPERATION</div></div>
+ <div class="stats">
+  <div class="stat">LEVEL <b id="lv">01</b></div>
+  <div class="stat">SCORE <b id="sc">0000</b></div>
+  <div class="stat">HEALTH <b id="hp">♥ ♥ ♥</b></div>
  </div>
 </header>
 
-<div class="game-layout">
- <div>
-  <div class="game-wrap">
-   <canvas id="game" width="960" height="640"></canvas>
-   <div class="statusline" id="status">SYSTEM ONLINE</div>
+<div class="layout">
+<div>
+<div class="game">
+<canvas id="game" width="960" height="640"></canvas>
+<div id="status">SYSTEM ONLINE</div>
 
-   <div class="overlay" id="startOverlay">
-    <div class="overlay-box">
-     <div class="kicker">INCOMING TRANSMISSION // 00:00</div>
-     <div class="big-logo">CYBER<br><span>HEIST</span></div>
-     <div class="kicker">ZERO HOUR</div>
-     <p>
-      You are Agent NEO. Infiltrate the facility, steal the encrypted data,
-      avoid security and escape before the system detects you.
-     </p>
-     <button class="primary" id="startBtn">START OPERATION →</button>
-     <p>WASD / ARROWS · E HACK · SPACE EMP</p>
-    </div>
-   </div>
+<div class="overlay" id="start">
+<div class="overlaybox">
+<div class="kicker">INCOMING TRANSMISSION</div>
+<div class="heading">CYBER<br><span>HEIST</span></div>
+<div class="kicker">ZERO HOUR</div>
+<p>You are Agent NEO. Infiltrate a secret facility, steal encrypted data, avoid security and escape.</p>
+<button class="primary" id="startBtn">START OPERATION →</button>
+<p>WASD / ARROWS · E HACK · SPACE EMP · P PAUSE</p>
+</div></div>
 
-   <div class="overlay hidden" id="pauseOverlay">
-    <div class="overlay-box">
-     <div class="big-logo">MISSION<br><span>PAUSED</span></div>
-     <p>Your operation is on hold.</p>
-     <button class="primary" id="resumeBtn">RESUME GAME</button>
-    </div>
-   </div>
-
-   <div class="overlay hidden" id="endOverlay">
-    <div class="overlay-box">
-     <div class="big-logo" id="endTitle">MISSION COMPLETE</div>
-     <p id="endText"></p>
-     <button class="primary" id="nextBtn">CONTINUE →</button>
-    </div>
-   </div>
-  </div>
-
-  <div class="mobile-controls">
-   <div class="pad">
-    <span></span><button data-key="ArrowUp">▲</button><span></span>
-    <button data-key="ArrowLeft">◀</button><button data-key="ArrowDown">▼</button><button data-key="ArrowRight">▶</button>
-   </div>
-   <div class="mobile-action">
-    <button id="mobileHack">HACK<br>E</button>
-    <button id="mobileEmp">EMP<br>SPACE</button>
-   </div>
-  </div>
- </div>
-
- <aside class="sidebar">
-  <div class="card">
-   <div class="card-title">CURRENT OPERATION</div>
-   <div class="mission-name" id="missionName">THE ENTRY POINT</div>
-   <div class="mission-desc" id="missionDesc">Infiltrate the facility and collect the encrypted data.</div>
-  </div>
-
-  <div class="card">
-   <div class="card-title">MISSION OBJECTIVES</div>
-   <div class="objective"><span>💾 Data chips</span><b id="chipCount">0 / 3</b></div>
-   <div class="objective"><span>🖥 Terminal</span><b id="terminalState">LOCKED</b></div>
-   <div class="objective"><span>🚪 Extraction</span><b id="exitState">LOCKED</b></div>
-  </div>
-
-  <div class="card">
-   <div class="card-title">FIELD INTELLIGENCE</div>
-   <div class="controls">
-    <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> Move<br>
-    <kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> Move<br>
-    <kbd>E</kbd> Hack terminal / interact<br>
-    <kbd>SPACE</kbd> EMP security pulse<br>
-    <kbd>P</kbd> Pause operation
-   </div>
-  </div>
-
-  <div class="card">
-   <div class="card-title">AGENT EQUIPMENT</div>
-   <div class="objective"><span>⚡ EMP charge</span><b id="empState">READY</b></div>
-   <div class="objective"><span>🏅 Best score</span><b id="bestStat">0</b></div>
-   <button class="action-btn" id="restartBtn" style="width:100%;margin-top:13px">↻ RESTART MISSION</button>
-  </div>
- </aside>
+<div class="overlay hide" id="pause">
+<div class="overlaybox"><div class="heading">MISSION<br><span>PAUSED</span></div><p>Operation on hold.</p><button class="primary" id="resume">RESUME</button></div>
 </div>
-<footer>CYBER HEIST // ZERO HOUR · A NEON STEALTH ADVENTURE</footer>
+
+<div class="overlay hide" id="result">
+<div class="overlaybox"><div class="heading" id="resultTitle">MISSION COMPLETE</div><p id="resultText"></p><button class="primary" id="next">CONTINUE →</button></div>
+</div>
+</div>
+
+<div class="mobile">
+<div class="pad">
+<span></span><button data-k="ArrowUp">▲</button><span></span>
+<button data-k="ArrowLeft">◀</button><button data-k="ArrowDown">▼</button><button data-k="ArrowRight">▶</button>
+</div>
+<div class="actions"><button id="mobileHack">HACK<br>E</button><button id="mobileEmp">EMP<br>SPACE</button></div>
+</div>
+</div>
+
+<aside class="sidebar">
+<div class="panel"><h3>CURRENT MISSION</h3><div class="mission" id="mission">THE ENTRY POINT</div><div class="desc" id="description">Collect data chips and escape the facility.</div></div>
+<div class="panel"><h3>OBJECTIVES</h3>
+<div class="item"><span>💾 Data chips</span><b id="chips">0 / 3</b></div>
+<div class="item"><span>🖥 Terminal</span><b id="terminal">LOCKED</b></div>
+<div class="item"><span>🚪 Exit</span><b id="exit">LOCKED</b></div>
+</div>
+<div class="panel"><h3>CONTROLS</h3><div class="controls">
+<kbd>W A S D</kbd> Move<br>
+<kbd>ARROWS</kbd> Move<br>
+<kbd>E</kbd> Hack terminal<br>
+<kbd>SPACE</kbd> EMP pulse<br>
+<kbd>P</kbd> Pause game
+</div></div>
+<div class="panel"><h3>EQUIPMENT</h3>
+<div class="item"><span>⚡ EMP</span><b id="emp">READY</b></div>
+<div class="item"><span>🏆 Best score</span><b id="best">0</b></div>
+<button class="action" id="restart">↻ RESTART MISSION</button>
+</div>
+</aside>
+</div>
+<footer>CYBER HEIST // ZERO HOUR · NEON STEALTH ADVENTURE</footer>
 </div>
 
 <script>
@@ -213,513 +126,304 @@ footer{text-align:center;color:#65708b;font-size:10px;letter-spacing:1px;margin:
 
 const canvas=document.getElementById("game");
 const ctx=canvas.getContext("2d");
-const W=canvas.width,H=canvas.height;
-const TILE=40,COLS=24,ROWS=16;
-
+const W=960,H=640,T=40;
 const $=id=>document.getElementById(id);
 
 const levels=[
- {
-  name:"THE ENTRY POINT",
-  desc:"Enter the research facility. Collect three data chips, hack the terminal and reach the extraction door.",
-  walls:[
-   [5,1,1,5],[5,8,1,6],[9,3,1,4],[9,10,1,4],
-   [13,1,1,5],[13,8,1,6],[17,3,1,4],[17,10,1,4],
-   [3,6,2,1],[7,6,2,1],[11,7,2,1],[15,6,2,1],[19,7,2,1]
-  ],
-  player:[2,2],chips:[[7,2],[11,12],[20,2]],
-  terminal:[20,12],exit:[22,14],
-  guards:[
-   {path:[[8,2],[8,5],[6,5],[6,2]]},
-   {path:[[15,3],[15,7],[19,7],[19,3]]}
-  ],
-  cameras:[[11,2,Math.PI/2],[20,8,Math.PI]]
- },
- {
-  name:"THE LASER GRID",
-  desc:"Security has increased. Avoid the guards and red laser beams. Use your EMP wisely.",
-  walls:[
-   [4,1,1,5],[4,8,1,6],[8,2,1,4],[8,10,1,4],
-   [12,1,1,4],[12,8,1,6],[16,2,1,4],[16,10,1,4],
-   [20,1,1,5],[20,9,1,5],
-   [6,6,2,1],[10,6,2,1],[14,6,2,1],[18,7,2,1]
-  ],
-  player:[2,13],chips:[[6,2],[10,12],[18,2]],
-  terminal:[21,7],exit:[22,14],
-  guards:[
-   {path:[[6,3],[7,3],[7,5],[6,5]]},
-   {path:[[10,8],[11,8],[11,13],[10,13]]},
-   {path:[[18,3],[19,3],[19,5],[18,5]]}
-  ],
-  cameras:[[2,3,0],[14,12,Math.PI],[18,12,-Math.PI/2]],
-  lasers:[[6,9,10,9],[14,5,18,5]]
- },
- {
-  name:"THE CORE VAULT",
-  desc:"The central vault is heavily protected. Outsmart the patrols, retrieve the data and escape.",
-  walls:[
-   [4,1,1,4],[4,7,1,7],[8,1,1,5],[8,9,1,5],
-   [12,2,1,4],[12,9,1,5],[16,1,1,5],[16,9,1,5],
-   [20,2,1,4],[20,9,1,5],
-   [6,6,2,1],[10,7,2,1],[14,7,2,1],[18,7,2,1],
-   [2,5,1,1],[22,6,1,1]
-  ],
-  player:[2,13],chips:[[6,2],[10,12],[18,2]],
-  terminal:[21,7],exit:[22,14],
-  guards:[
-   {path:[[6,2],[7,2],[7,4],[6,4]]},
-   {path:[[10,10],[11,10],[11,13],[10,13]]},
-   {path:[[18,2],[19,2],[19,5],[18,5]]},
-   {path:[[14,10],[15,10],[15,13],[14,13]]}
-  ],
-  cameras:[[2,2,0],[10,2,Math.PI/2],[14,13,Math.PI],[22,3,Math.PI/2]],
-  lasers:[[6,8,11,8],[14,8,19,8],[9,5,11,5]]
- }
+{name:"THE ENTRY POINT",desc:"Collect three data chips, hack the terminal and escape.",start:[2,2],
+chips:[[7,2],[11,12],[20,2]],terminal:[20,12],exit:[22,14],
+walls:[[5,1,1,5],[5,8,1,6],[9,3,1,4],[9,10,1,4],[13,1,1,5],[13,8,1,6],[17,3,1,4],[17,10,1,4],[3,6,2,1],[7,6,2,1],[11,7,2,1],[15,6,2,1]],
+guards:[[[8,2],[8,5],[6,5],[6,2]],[[15,3],[15,7],[19,7],[19,3]]],
+cameras:[[11,2,1.57],[20,8,3.14]],lasers:[]},
+{name:"THE LASER GRID",desc:"Avoid patrols and laser barriers. Use your EMP wisely.",start:[2,13],
+chips:[[6,2],[10,12],[18,2]],terminal:[21,7],exit:[22,14],
+walls:[[4,1,1,5],[4,8,1,6],[8,2,1,4],[8,10,1,4],[12,1,1,4],[12,8,1,6],[16,2,1,4],[16,10,1,4],[20,1,1,5],[20,9,1,5],[6,6,2,1],[10,6,2,1],[14,6,2,1],[18,7,2,1]],
+guards:[[[6,3],[7,3],[7,5],[6,5]],[[10,8],[11,8],[11,13],[10,13]],[[18,3],[19,3],[19,5],[18,5]]],
+cameras:[[2,3,0],[14,12,3.14],[18,12,-1.57]],lasers:[[6,9,10,9],[14,5,18,5]]},
+{name:"THE CORE VAULT",desc:"The final vault is heavily protected. Secure the data and escape.",start:[2,13],
+chips:[[6,2],[10,12],[18,2]],terminal:[21,7],exit:[22,14],
+walls:[[4,1,1,4],[4,7,1,7],[8,1,1,5],[8,9,1,5],[12,2,1,4],[12,9,1,5],[16,1,1,5],[16,9,1,5],[20,2,1,4],[20,9,1,5],[6,6,2,1],[10,7,2,1],[14,7,2,1],[18,7,2,1]],
+guards:[[[6,2],[7,2],[7,4],[6,4]],[[10,10],[11,10],[11,13],[10,13]],[[18,2],[19,2],[19,5],[18,5]],[[14,10],[15,10],[15,13],[14,13]]],
+cameras:[[2,2,0],[10,2,1.57],[14,13,3.14],[22,3,1.57]],lasers:[[6,8,11,8],[14,8,19,8]]}
 ];
 
-let levelIndex=0,score=0,health=3;
-let player=null,guards=[],cameras=[],chips=[],walls=[],lasers=[];
-let keys={},running=false,paused=false,ended=false;
-let terminalUnlocked=false,exitUnlocked=false,terminalUsed=false;
-let empTime=0,empCooldown=0,alert=0,alertTimer=0;
-let lastTime=0,gameTime=0,particles=[],message="SYSTEM ONLINE",messageTimer=0;
-let best=Number(localStorage.getItem("cyberBest")||0);
-$("bestStat").textContent=best;
+let level=0,score=0,health=3,player=null,guards=[],cameras=[],chips=[],walls=[],lasers=[];
+let running=false,paused=false,ended=false,keys={};
+let terminalUnlocked=false,exitUnlocked=false,empTime=0,empCooldown=0;
+let time=0,last=0,particles=[],best=Number(localStorage.getItem("cyberBest")||0);
 
-function rect(x,y,w,h){return{x:x*TILE,y:y*TILE,w:w*TILE,h:h*TILE}}
-function center(pos){return{x:(pos[0]+.5)*TILE,y:(pos[1]+.5)*TILE}}
+$("best").textContent=best;
 
-function loadLevel(index){
- levelIndex=index;
- const l=levels[index];
- walls=l.walls.map(a=>rect(...a));
- chips=l.chips.map(p=>({x:(p[0]+.5)*TILE,y:(p[1]+.5)*TILE,got:false}));
- const start=center(l.player);
- player={x:start.x,y:start.y,r:11,speed:175,dir:0};
- guards=l.guards.map(g=>{
-  const pts=g.path.map(center);
-  return{x:pts[0].x,y:pts[0].y,pts,at:1,speed:65+index*12,dir:0,stun:0,alert:false};
- });
- cameras=l.cameras.map(c=>({x:(c[0]+.5)*TILE,y:(c[1]+.5)*TILE,angle:c[2],base:c[2],range:220,disabled:0}));
- lasers=l.lasers||[];
- terminalUnlocked=false;exitUnlocked=false;terminalUsed=false;
- empTime=0;empCooldown=0;alert=0;alertTimer=0;
- particles=[];
+function center(p){return{x:(p[0]+.5)*T,y:(p[1]+.5)*T}}
+function box(a){return{x:a[0]*T,y:a[1]*T,w:a[2]*T,h:a[3]*T}}
+
+function loadLevel(n){
+ level=n;const l=levels[n];
+ walls=l.walls.map(box);
+ chips=l.chips.map(p=>({...center(p),got:false}));
+ player={...center(l.start),r:11,speed:175,dir:0};
+ guards=l.guards.map(path=>({x:center(path[0]).x,y:center(path[0]).y,path:path.map(center),i:1,stun:0,dir:0,speed:65+n*12}));
+ cameras=l.cameras.map(c=>({x:(c[0]+.5)*T,y:(c[1]+.5)*T,base:c[2],angle:c[2],disabled:0}));
+ lasers=l.lasers;terminalUnlocked=false;exitUnlocked=false;empTime=0;empCooldown=0;particles=[];
  health=3;
- $("missionName").textContent=l.name;
- $("missionDesc").textContent=l.desc;
- updateUI();
- showMessage("INFILTRATION STARTED");
+ $("mission").textContent=l.name;$("description").textContent=l.desc;
+ $("result").classList.add("hide");
+ updateUI();message("INFILTRATION STARTED");
 }
 
+function message(s){$("status").textContent=s}
 function updateUI(){
- $("levelStat").textContent=String(levelIndex+1).padStart(2,"0");
- $("scoreStat").textContent=String(score).padStart(4,"0");
- $("healthStat").textContent="♥ ".repeat(health).trim()||"NONE";
- $("chipCount").textContent=chips.filter(c=>c.got).length+" / 3";
- $("terminalState").textContent=terminalUnlocked?"HACKED":"LOCKED";
- $("exitState").textContent=exitUnlocked?"OPEN":"LOCKED";
- $("empState").textContent=empCooldown>0?empCooldown.toFixed(1)+"s": "READY";
- $("bestStat").textContent=best;
+ $("lv").textContent=String(level+1).padStart(2,"0");
+ $("sc").textContent=String(score).padStart(4,"0");
+ $("hp").textContent="♥ ".repeat(health).trim()||"NONE";
+ $("chips").textContent=chips.filter(c=>c.got).length+" / 3";
+ $("terminal").textContent=terminalUnlocked?"HACKED":"LOCKED";
+ $("exit").textContent=exitUnlocked?"OPEN":"LOCKED";
+ $("emp").textContent=empCooldown>0?empCooldown.toFixed(1)+"s":"READY";
+ $("best").textContent=best;
 }
 
-function showMessage(text,duration=2){
- message=text;messageTimer=duration;$("status").textContent=text;
-}
-
-function circleRect(x,y,r,b){
- const nx=Math.max(b.x,Math.min(x,b.x+b.w));
- const ny=Math.max(b.y,Math.min(y,b.y+b.h));
- return (x-nx)**2+(y-ny)**2<r*r;
-}
-
-function blocked(x,y,r){
+function collision(x,y,r){
  if(x<r||y<r||x>W-r||y>H-r)return true;
- return walls.some(b=>circleRect(x,y,r,b));
+ return walls.some(b=>{
+ let nx=Math.max(b.x,Math.min(x,b.x+b.w));
+ let ny=Math.max(b.y,Math.min(y,b.y+b.h));
+ return (x-nx)**2+(y-ny)**2<r*r;
+ });
 }
-
-function movePlayer(dx,dy,dt){
- const len=Math.hypot(dx,dy);
- if(!len)return;
- dx/=len;dy/=len;
- const step=player.speed*dt;
- let nx=player.x+dx*step;
- if(!blocked(nx,player.y,player.r))player.x=nx;
- let ny=player.y+dy*step;
- if(!blocked(player.x,ny,player.r))player.y=ny;
+function move(dx,dy,dt){
+ let d=Math.hypot(dx,dy);if(!d)return;
+ dx/=d;dy/=d;
+ let nx=player.x+dx*player.speed*dt;
+ if(!collision(nx,player.y,player.r))player.x=nx;
+ let ny=player.y+dy*player.speed*dt;
+ if(!collision(player.x,ny,player.r))player.y=ny;
  player.dir=Math.atan2(dy,dx);
 }
-
-function segmentClear(x1,y1,x2,y2){
- const d=Math.hypot(x2-x1,y2-y1);
- const steps=Math.ceil(d/10);
+function clearSight(x1,y1,x2,y2){
+ let d=Math.hypot(x2-x1,y2-y1),steps=Math.ceil(d/10);
  for(let i=1;i<steps;i++){
-  const t=i/steps;
-  if(walls.some(b=>circleRect(x1+(x2-x1)*t,y1+(y2-y1)*t,2,b)))return false;
- }
- return true;
+ let x=x1+(x2-x1)*i/steps,y=y1+(y2-y1)*i/steps;
+ if(walls.some(b=>x>b.x&&x<b.x+b.w&&y>b.y&&y<b.y+b.h))return false;
+ }return true;
 }
-
-function visible(source,target,range,angle,halfAngle){
- const dx=target.x-source.x,dy=target.y-source.y;
- const d=Math.hypot(dx,dy);
- if(d>range)return false;
- if(Math.abs(Math.atan2(Math.sin(Math.atan2(dy,dx)-angle),Math.cos(Math.atan2(dy,dx)-angle)))>halfAngle)return false;
- return segmentClear(source.x,source.y,target.x,target.y);
+function sees(s,target,range,angle,half){
+ let dx=target.x-s.x,dy=target.y-s.y,d=Math.hypot(dx,dy);
+ let a=Math.atan2(dy,dx);
+ let diff=Math.atan2(Math.sin(a-angle),Math.cos(a-angle));
+ return d<range&&Math.abs(diff)<half&&clearSight(s.x,s.y,target.x,target.y);
+}
+function burst(x,y,color){
+ for(let i=0;i<20;i++){let a=Math.random()*6.28,s=30+Math.random()*120;
+ particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:.7,color});}
 }
 
 function interact(){
  if(!running||paused||ended)return;
- const d=Math.hypot(player.x-(levels[levelIndex].terminal[0]+.5)*TILE,
-                    player.y-(levels[levelIndex].terminal[1]+.5)*TILE);
- if(d<58){
-  if(chips.some(c=>!c.got)){
-   showMessage("ACCESS DENIED // COLLECT ALL 3 CHIPS");
-   return;
-  }
-  if(!terminalUnlocked){
-   terminalUnlocked=true;
-   terminalUsed=true;
-   score+=250;
-   showMessage("TERMINAL HACKED // EXIT UNLOCKED");
-   createBurst(player.x,player.y,"#50eaff",25);
-   updateUI();
-  }else showMessage("TERMINAL ALREADY HACKED");
-  return;
- }
- showMessage("MOVE CLOSER TO THE TERMINAL");
+ let l=levels[level];
+ let tx=(l.terminal[0]+.5)*T,ty=(l.terminal[1]+.5)*T;
+ if(Math.hypot(player.x-tx,player.y-ty)>58){message("MOVE CLOSER TO TERMINAL");return;}
+ if(chips.some(c=>!c.got)){message("ACCESS DENIED - COLLECT ALL 3 CHIPS");return;}
+ if(terminalUnlocked){message("TERMINAL ALREADY HACKED");return;}
+ terminalUnlocked=true;exitUnlocked=true;score+=250;
+ burst(tx,ty,"#50eaff");message("TERMINAL HACKED! EXIT UNLOCKED!");updateUI();
 }
 
-function useEMP(){
+function emp(){
  if(!running||paused||ended||empCooldown>0)return;
- empCooldown=9;empTime=2.5;
- showMessage("EMP PULSE ACTIVATED!");
- createBurst(player.x,player.y,"#50eaff",35);
- guards.forEach(g=>{
-  if(Math.hypot(g.x-player.x,g.y-player.y)<190)g.stun=2.5;
- });
- cameras.forEach(c=>{
-  if(Math.hypot(c.x-player.x,c.y-player.y)<220)c.disabled=3;
- });
+ empCooldown=9;empTime=2.5;message("EMP PULSE ACTIVATED!");
+ burst(player.x,player.y,"#50eaff");
+ guards.forEach(g=>{if(Math.hypot(g.x-player.x,g.y-player.y)<190)g.stun=2.5});
+ cameras.forEach(c=>{if(Math.hypot(c.x-player.x,c.y-player.y)<220)c.disabled=3});
 }
-
-function createBurst(x,y,color,count){
- for(let i=0;i<count;i++){
-  const a=Math.random()*Math.PI*2,s=35+Math.random()*150;
-  particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:.4+Math.random()*.7,color});
- }
-}
-
 function damage(){
- if(!running||ended||paused)return;
- health--;
- alert=0;alertTimer=0;
- createBurst(player.x,player.y,"#ff4eac",20);
- if(health<=0){
-  finish(false,"Your agent was captured. Security has sealed the facility.");
- }else{
-  player.x=(levels[levelIndex].player[0]+.5)*TILE;
-  player.y=(levels[levelIndex].player[1]+.5)*TILE;
-  guards.forEach(g=>g.alert=false);
-  showMessage("DETECTED! HEALTH LOST!");
-  updateUI();
- }
+ if(!running||paused||ended)return;
+ health--;burst(player.x,player.y,"#ff4eac");
+ if(health<=0){finish(false,"Your agent was captured. Facility security has won.");return;}
+ player.x=center(levels[level].start).x;player.y=center(levels[level].start).y;
+ guards.forEach(g=>g.alert=false);message("DETECTED! HEALTH LOST!");updateUI();
 }
-
 function finish(won,text){
- ended=true;running=false;
- $("endOverlay").classList.remove("hidden");
- $("endTitle").textContent=won?"MISSION COMPLETE":"AGENT COMPROMISED";
- $("endText").textContent=text+"  Score: "+score;
- if(won&&score>best){
-  best=score;localStorage.setItem("cyberBest",best);
- }
- $("bestStat").textContent=best;
- $("nextBtn").textContent=won?(levelIndex===2?"PLAY AGAIN →":"NEXT MISSION →"):"RETRY MISSION ↻";
-}
-
-function completeLevel(){
- score+=500+health*100;
- updateUI();
- finish(true,"Extraction successful. Encrypted data secured.");
+ running=false;ended=true;
+ if(won)score+=500+health*100;
+ if(score>best){best=score;localStorage.setItem("cyberBest",best)}
+ $("resultTitle").textContent=won?"MISSION COMPLETE":"AGENT COMPROMISED";
+ $("resultText").textContent=text+" Final score: "+score;
+ $("next").textContent=won?"CONTINUE →":"RETRY MISSION ↻";
+ $("result").classList.remove("hide");updateUI();
 }
 
 function update(dt){
  if(!running||paused||ended)return;
- gameTime+=dt;
- if(empCooldown>0)empCooldown=Math.max(0,empCooldown-dt);
+ time+=dt;if(empCooldown>0)empCooldown=Math.max(0,empCooldown-dt);
  if(empTime>0)empTime-=dt;
- if(messageTimer>0)messageTimer-=dt;
- if(alertTimer>0)alertTimer-=dt;
- else alert=Math.max(0,alert-dt*10);
-
  let dx=0,dy=0;
  if(keys.w||keys.ArrowUp)dy--;
  if(keys.s||keys.ArrowDown)dy++;
  if(keys.a||keys.ArrowLeft)dx--;
  if(keys.d||keys.ArrowRight)dx++;
- movePlayer(dx,dy,dt);
+ move(dx,dy,dt);
 
- // Collect data chips
  chips.forEach(c=>{
-  if(!c.got&&Math.hypot(player.x-c.x,player.y-c.y)<23){
-   c.got=true;score+=100;
-   showMessage("DATA CHIP COLLECTED +100");
-   createBurst(c.x,c.y,"#50eaff",12);
-   updateUI();
-  }
- });
+ if(!c.got&&Math.hypot(player.x-c.x,player.y-c.y)<23){
+ c.got=true;score+=100;burst(c.x,c.y,"#50eaff");message("DATA CHIP COLLECTED +100");updateUI();
+ }});
 
- // Terminal and extraction
- const l=levels[levelIndex];
- const tx=(l.terminal[0]+.5)*TILE,ty=(l.terminal[1]+.5)*TILE;
- if(Math.hypot(player.x-tx,player.y-ty)<43&&!terminalUnlocked)
-  $("status").textContent="PRESS E TO HACK TERMINAL";
-
- const ex=(l.exit[0]+.5)*TILE,ey=(l.exit[1]+.5)*TILE;
+ let l=levels[level],tx=(l.terminal[0]+.5)*T,ty=(l.terminal[1]+.5)*T;
+ if(Math.hypot(player.x-tx,player.y-ty)<45&&!terminalUnlocked)message("PRESS E TO HACK TERMINAL");
+ let ex=(l.exit[0]+.5)*T,ey=(l.exit[1]+.5)*T;
  if(Math.hypot(player.x-ex,player.y-ey)<22){
-  if(exitUnlocked)completeLevel();
-  else showMessage("EXIT LOCKED // HACK TERMINAL FIRST");
+ if(exitUnlocked)finish(true,"Extraction successful. Encrypted data secured.");
+ else message("EXIT LOCKED - HACK THE TERMINAL");
  }
 
- // Guards follow patrol routes and detect the player
  guards.forEach(g=>{
-  if(g.stun>0){g.stun-=dt;g.alert=false;return;}
-  const target=g.pts[g.at];
-  const vx=target.x-g.x,vy=target.y-g.y;
-  const d=Math.hypot(vx,vy);
-  if(d<5)g.at=(g.at+1)%g.pts.length;
-  else{
-   g.x+=vx/d*g.speed*dt;
-   g.y+=vy/d*g.speed*dt;
-   g.dir=Math.atan2(vy,vx);
-  }
-  if(visible(g,player,210+levelIndex*18,g.dir,.55)){
-   g.alert=true;alert=100;alertTimer=1.8;
-   if(Math.hypot(g.x-player.x,g.y-player.y)<23)damage();
-  }else g.alert=false;
+ if(g.stun>0){g.stun-=dt;return;}
+ let p=g.path[g.i],vx=p.x-g.x,vy=p.y-g.y,d=Math.hypot(vx,vy);
+ if(d<5)g.i=(g.i+1)%g.path.length;
+ else{g.x+=vx/d*g.speed*dt;g.y+=vy/d*g.speed*dt;g.dir=Math.atan2(vy,vx);}
+ if(sees(g,player,220+level*20,g.dir,.58)){
+ if(Math.hypot(g.x-player.x,g.y-player.y)<24)damage();
+ }
  });
 
- // Security cameras
  cameras.forEach(c=>{
-  if(c.disabled>0){c.disabled-=dt;return;}
-  c.angle=c.base+Math.sin(gameTime*1.15+c.base)*.85;
-  if(visible(c,player,c.range,c.angle,.42)){
-   alert=100;alertTimer=1.8;
-   if(Math.hypot(c.x-player.x,c.y-player.y)<18)damage();
-  }
+ if(c.disabled>0){c.disabled-=dt;return;}
+ c.angle=c.base+Math.sin(time*1.2+c.base)*.8;
+ if(sees(c,player,220,c.angle,.45))message("⚠ CAMERA DETECTING YOU");
  });
 
- // Laser barriers
- lasers.forEach(laser=>{
-  const [x1,y1,x2,y2]=laser;
-  const a={x:(x1+.5)*TILE,y:(y1+.5)*TILE};
-  const b={x:(x2+.5)*TILE,y:(y2+.5)*TILE};
-  if(empTime<=0&&pointSegmentDistance(player.x,player.y,a,b)<12){
-   damage();
-  }
+ lasers.forEach(a=>{
+ if(empTime>0)return;
+ let p1=center([a[0],a[1]]),p2=center([a[2],a[3]]);
+ let vx=p2.x-p1.x,vy=p2.y-p1.y;
+ let t=Math.max(0,Math.min(1,((player.x-p1.x)*vx+(player.y-p1.y)*vy)/(vx*vx+vy*vy)));
+ if(Math.hypot(player.x-p1.x-t*vx,player.y-p1.y-t*vy)<13)damage();
  });
-
- particles.forEach(p=>{
-  p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt;
- });
+ particles.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt});
  particles=particles.filter(p=>p.life>0);
  updateUI();
 }
 
-function pointSegmentDistance(px,py,a,b){
- const dx=b.x-a.x,dy=b.y-a.y;
- const t=Math.max(0,Math.min(1,((px-a.x)*dx+(py-a.y)*dy)/(dx*dx+dy*dy||1)));
- return Math.hypot(px-a.x-t*dx,py-a.y-t*dy);
-}
-
-function drawFloor(){
- ctx.fillStyle="#0a1020";ctx.fillRect(0,0,W,H);
- for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){
-  ctx.fillStyle=(x+y)%2?"#0d1628":"#0b1323";
-  ctx.fillRect(x*TILE,y*TILE,TILE,TILE);
-  ctx.strokeStyle="#24314a55";ctx.strokeRect(x*TILE,y*TILE,TILE,TILE);
+function floor(){
+ ctx.fillStyle="#091122";ctx.fillRect(0,0,W,H);
+ for(let y=0;y<16;y++)for(let x=0;x<24;x++){
+ ctx.fillStyle=(x+y)%2?"#0c1729":"#0a1425";
+ ctx.fillRect(x*T,y*T,T,T);
+ ctx.strokeStyle="#26334a66";ctx.strokeRect(x*T,y*T,T,T);
  }
 }
-
 function drawWalls(){
  walls.forEach(b=>{
-  ctx.fillStyle="#202b43";ctx.fillRect(b.x,b.y,b.w,b.h);
-  ctx.strokeStyle="#455778";ctx.lineWidth=2;ctx.strokeRect(b.x+2,b.y+2,b.w-4,b.h-4);
-  ctx.fillStyle="#50eaff";ctx.fillRect(b.x+5,b.y+5,4,4);
+ ctx.fillStyle="#202e48";ctx.fillRect(b.x,b.y,b.w,b.h);
+ ctx.strokeStyle="#536889";ctx.lineWidth=2;ctx.strokeRect(b.x+2,b.y+2,b.w-4,b.h-4);
+ ctx.fillStyle="#50eaff";ctx.fillRect(b.x+5,b.y+5,4,4);
  });
 }
-
-function drawVision(source,range,angle,half,color){
- ctx.save();ctx.beginPath();
- ctx.moveTo(source.x,source.y);
- ctx.arc(source.x,source.y,range,angle-half,angle+half);
- ctx.closePath();ctx.fillStyle=color;ctx.fill();ctx.restore();
+function vision(s,range,angle,half,color){
+ ctx.beginPath();ctx.moveTo(s.x,s.y);ctx.arc(s.x,s.y,range,angle-half,angle+half);
+ ctx.closePath();ctx.fillStyle=color;ctx.fill();
 }
-
 function drawSecurity(){
  guards.forEach(g=>{
-  if(g.stun<=0)drawVision(g,210+levelIndex*18,g.dir,.55,g.alert?"#ff315533":"#ff4eac1a");
+ if(g.stun<=0)vision(g,220,g.dir,.58,"#ff4eac18");
+ });
+ cameras.forEach(c=>{if(c.disabled<=0)vision(c,220,c.angle,.45,"#ff31551c")});
+ lasers.forEach(a=>{
+ if(empTime>0)return;
+ let p=center([a[0],a[1]]),q=center([a[2],a[3]]);
+ ctx.save();ctx.shadowBlur=16;ctx.shadowColor="#ff3155";ctx.strokeStyle="#ff3155";ctx.lineWidth=3;
+ ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();ctx.restore();
  });
  cameras.forEach(c=>{
-  if(c.disabled<=0)drawVision(c,c.range,c.angle,.42,"#ff31551c");
- });
- lasers.forEach(l=>{
-  if(empTime>0)return;
-  const [x1,y1,x2,y2]=l;
-  const x=(x1+.5)*TILE,y=(y1+.5)*TILE;
-  const xx=(x2+.5)*TILE,yy=(y2+.5)*TILE;
-  ctx.save();ctx.shadowBlur=15;ctx.shadowColor="#ff3155";
-  ctx.strokeStyle="#ff3155";ctx.lineWidth=3;
-  ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(xx,yy);ctx.stroke();
-  ctx.restore();
- });
- cameras.forEach(c=>{
-  ctx.save();ctx.translate(c.x,c.y);ctx.rotate(c.angle);
-  ctx.fillStyle=c.disabled>0?"#64748b":"#ff5578";
-  ctx.fillRect(-9,-7,18,14);
-  ctx.fillStyle="#ffffff";ctx.fillRect(2,-3,6,6);
-  ctx.restore();
+ ctx.save();ctx.translate(c.x,c.y);ctx.rotate(c.angle);
+ ctx.fillStyle=c.disabled>0?"#50eaff":"#ff4eac";
+ ctx.fillRect(-9,-7,18,14);ctx.restore();
  });
 }
-
 function drawItems(){
  chips.forEach(c=>{
-  if(c.got)return;
-  const pulse=1+Math.sin(gameTime*5)*.13;
-  ctx.save();ctx.translate(c.x,c.y);ctx.scale(pulse,pulse);
-  ctx.shadowBlur=20;ctx.shadowColor="#50eaff";
-  ctx.fillStyle="#50eaff";ctx.fillRect(-9,-11,18,22);
-  ctx.fillStyle="#10283b";ctx.fillRect(-5,-6,10,12);
-  ctx.restore();
+ if(c.got)return;
+ let s=1+Math.sin(time*5)*.12;
+ ctx.save();ctx.translate(c.x,c.y);ctx.scale(s,s);
+ ctx.shadowBlur=18;ctx.shadowColor="#50eaff";ctx.fillStyle="#50eaff";ctx.fillRect(-9,-11,18,22);
+ ctx.fillStyle="#14243b";ctx.fillRect(-5,-6,10,12);ctx.restore();
  });
- const l=levels[levelIndex];
- const tx=(l.terminal[0]+.5)*TILE,ty=(l.terminal[1]+.5)*TILE;
- ctx.save();ctx.shadowBlur=17;ctx.shadowColor="#a78bfa";
- ctx.fillStyle=terminalUnlocked?"#39e8ad":"#9d73ff";
- ctx.fillRect(tx-14,ty-15,28,30);
- ctx.fillStyle="#10182d";ctx.fillRect(tx-9,ty-9,18,14);
- ctx.fillStyle="white";ctx.font="9px Orbitron";ctx.textAlign="center";
- ctx.fillText("E",tx,ty+22);ctx.restore();
-
- const ex=(l.exit[0]+.5)*TILE,ey=(l.exit[1]+.5)*TILE;
- ctx.save();ctx.shadowBlur=20;ctx.shadowColor=exitUnlocked?"#4ceaa0":"#ff4eac";
- ctx.fillStyle=exitUnlocked?"#176e54":"#5d2347";
- ctx.fillRect(ex-15,ey-20,30,40);
- ctx.strokeStyle=exitUnlocked?"#4ceaa0":"#ff4eac";
- ctx.lineWidth=3;ctx.strokeRect(ex-15,ey-20,30,40);
- ctx.fillStyle="white";ctx.font="8px Orbitron";ctx.textAlign="center";
- ctx.fillText("EXIT",ex,ey+3);ctx.restore();
+ let l=levels[level],tx=(l.terminal[0]+.5)*T,ty=(l.terminal[1]+.5)*T;
+ ctx.fillStyle=terminalUnlocked?"#36e7a2":"#a78bfa";ctx.shadowBlur=15;ctx.shadowColor="#a78bfa";
+ ctx.fillRect(tx-14,ty-15,28,30);ctx.shadowBlur=0;
+ ctx.fillStyle="#10172b";ctx.fillRect(tx-9,ty-9,18,14);
+ ctx.fillStyle="#fff";ctx.font="9px Orbitron";ctx.textAlign="center";ctx.fillText("E",tx,ty+22);
+ let ex=(l.exit[0]+.5)*T,ey=(l.exit[1]+.5)*T;
+ ctx.fillStyle=exitUnlocked?"#167d59":"#62213f";ctx.fillRect(ex-15,ey-20,30,40);
+ ctx.strokeStyle=exitUnlocked?"#50eaff":"#ff4eac";ctx.lineWidth=3;ctx.strokeRect(ex-15,ey-20,30,40);
+ ctx.fillStyle="white";ctx.font="9px Orbitron";ctx.fillText("EXIT",ex,ey+3);
 }
-
-function drawPlayer(){
- if(!player)return;
- ctx.save();ctx.translate(player.x,player.y);ctx.rotate(player.dir);
- ctx.shadowBlur=22;ctx.shadowColor="#50eaff";
- ctx.fillStyle="#50eaff";
- ctx.beginPath();ctx.moveTo(15,0);ctx.lineTo(-9,-10);ctx.lineTo(-5,0);ctx.lineTo(-9,10);ctx.closePath();ctx.fill();
- ctx.fillStyle="#ffffff";ctx.beginPath();ctx.arc(2,0,3,0,Math.PI*2);ctx.fill();
- ctx.restore();
- if(empTime>0){
-  ctx.beginPath();ctx.arc(player.x,player.y,(2.5-empTime)*85,0,Math.PI*2);
-  ctx.strokeStyle="#50eaff";ctx.lineWidth=3;ctx.stroke();
- }
-}
-
-function drawGuards(){
+function drawActors(){
  guards.forEach(g=>{
-  ctx.save();ctx.translate(g.x,g.y);
-  ctx.shadowBlur=12;ctx.shadowColor=g.stun>0?"#50eaff":"#ff4eac";
-  ctx.fillStyle=g.stun>0?"#50eaff":g.alert?"#ff3155":"#ff4eac";
-  ctx.beginPath();ctx.arc(0,0,12,0,Math.PI*2);ctx.fill();
-  ctx.fillStyle="#ffffff";ctx.fillRect(-4,-3,8,6);
-  ctx.restore();
+ ctx.save();ctx.translate(g.x,g.y);
+ ctx.shadowBlur=14;ctx.shadowColor=g.stun>0?"#50eaff":"#ff4eac";
+ ctx.fillStyle=g.stun>0?"#50eaff":"#ff4eac";
+ ctx.beginPath();ctx.arc(0,0,12,0,6.28);ctx.fill();
+ ctx.fillStyle="white";ctx.fillRect(-4,-3,8,6);ctx.restore();
  });
+ ctx.save();ctx.translate(player.x,player.y);ctx.rotate(player.dir);
+ ctx.shadowBlur=20;ctx.shadowColor="#50eaff";ctx.fillStyle="#50eaff";
+ ctx.beginPath();ctx.moveTo(15,0);ctx.lineTo(-9,-10);ctx.lineTo(-5,0);ctx.lineTo(-9,10);ctx.closePath();ctx.fill();
+ ctx.fillStyle="white";ctx.beginPath();ctx.arc(2,0,3,0,6.28);ctx.fill();ctx.restore();
+ if(empTime>0){ctx.beginPath();ctx.arc(player.x,player.y,(2.5-empTime)*85,0,6.28);ctx.strokeStyle="#50eaff";ctx.lineWidth=3;ctx.stroke()}
 }
-
 function draw(){
- drawFloor();drawSecurity();drawWalls();drawItems();drawGuards();drawPlayer();
- particles.forEach(p=>{
-  ctx.globalAlpha=Math.max(0,p.life);
-  ctx.fillStyle=p.color;ctx.fillRect(p.x,p.y,4,4);
- });
+ floor();drawSecurity();drawWalls();drawItems();drawActors();
+ particles.forEach(p=>{ctx.globalAlpha=Math.max(0,p.life);ctx.fillStyle=p.color;ctx.fillRect(p.x,p.y,4,4)});
  ctx.globalAlpha=1;
- if(alert>0){
-  ctx.fillStyle="#ff3155";ctx.font="bold 12px Orbitron";ctx.textAlign="right";
-  ctx.fillText("⚠ SECURITY ALERT",W-18,25);
- }
- if(!terminalUnlocked){
-  ctx.fillStyle="#9aabc9";ctx.font="11px Inter";ctx.textAlign="center";
-  ctx.fillText("COLLECT ALL DATA CHIPS TO ENABLE TERMINAL",W/2,H-14);
- }
+ ctx.fillStyle="#aab7d0";ctx.font="11px Inter";ctx.textAlign="center";
+ if(!terminalUnlocked)ctx.fillText("COLLECT ALL DATA CHIPS TO ENABLE TERMINAL",W/2,H-14);
 }
 
 function loop(t){
- const dt=Math.min((t-lastTime)/1000||0,.04);
- lastTime=t;
- update(dt);
- draw();
- requestAnimationFrame(loop);
+ let dt=Math.min((t-last)/1000||0,.04);last=t;
+ update(dt);draw();requestAnimationFrame(loop);
 }
-
 function begin(){
- $("startOverlay").classList.add("hidden");
- $("endOverlay").classList.add("hidden");
- $("pauseOverlay").classList.add("hidden");
- score=0;loadLevel(0);
- running=true;paused=false;ended=false;
+ $("start").classList.add("hide");$("pause").classList.add("hide");
+ score=0;ended=false;paused=false;loadLevel(0);running=true;
 }
-
+function restart(){
+ $("result").classList.add("hide");$("pause").classList.add("hide");
+ ended=false;paused=false;loadLevel(level);running=true;
+}
 function nextLevel(){
- $("endOverlay").classList.add("hidden");
- if(levelIndex<2){
-  loadLevel(levelIndex+1);
-  running=true;ended=false;paused=false;
- }else{
-  levelIndex=0;
-  begin();
- }
+ if(level<2){loadLevel(level+1);running=true;ended=false;}
+ else begin();
 }
-
 function togglePause(){
  if(!running||ended)return;
- paused=!paused;
- $("pauseOverlay").classList.toggle("hidden",!paused);
-}
-
-function restart(){
- $("endOverlay").classList.add("hidden");
- $("pauseOverlay").classList.add("hidden");
- score=0;loadLevel(levelIndex);
- running=true;paused=false;ended=false;
+ paused=!paused;$("pause").classList.toggle("hide",!paused);
 }
 
 window.addEventListener("keydown",e=>{
- const k=e.key.length===1?e.key.toLowerCase():e.key;
+ let k=e.key.length===1?e.key.toLowerCase():e.key;
  if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," "].includes(e.key))e.preventDefault();
  keys[k]=true;
  if(k==="e")interact();
- if(k===" "){useEMP();}
+ if(k===" ")emp();
  if(k==="p")togglePause();
 });
 window.addEventListener("keyup",e=>{
- const k=e.key.length===1?e.key.toLowerCase():e.key;
- keys[k]=false;
+ let k=e.key.length===1?e.key.toLowerCase():e.key;keys[k]=false;
 });
 window.addEventListener("blur",()=>{keys={};if(running&&!paused)togglePause()});
 
 $("startBtn").onclick=begin;
-$("resumeBtn").onclick=togglePause;
-$("nextBtn").onclick=()=>{
- if(ended&&$("endTitle").textContent==="MISSION COMPLETE")nextLevel();
- else restart();
-};
-$("restartBtn").onclick=restart;
+$("resume").onclick=togglePause;
+$("restart").onclick=restart;
+$("next").onclick=()=>{if(ended&&health<=0)restart();else if(level<2)nextLevel();else begin()};
 $("mobileHack").onclick=interact;
-$("mobileEmp").onclick=useEMP;
+$("mobileEmp").onclick=emp;
 
-document.querySelectorAll("[data-key]").forEach(b=>{
- const k=b.dataset.key;
+document.querySelectorAll("[data-k]").forEach(b=>{
+ let k=b.dataset.k;
  b.addEventListener("pointerdown",e=>{e.preventDefault();keys[k]=true});
  ["pointerup","pointerleave","pointercancel"].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false));
 });
