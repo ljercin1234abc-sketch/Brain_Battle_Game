@@ -4,656 +4,410 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Brain Battle | Mind Challenge</title>
-
+<title>Brain Battle 2.0 | The Mind Vault</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+:root {
+  --bg:#090b18;
+  --panel:#13182a;
+  --purple:#9b7bff;
+  --cyan:#4de4ef;
+  --muted:#929bb6;
+  --green:#49e0a0;
+  --red:#ff6686;
 }
-
-body {
-  font-family: 'Inter', sans-serif;
-  background: #0b0b19;
-  color: white;
-  min-height: 100vh;
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:white;
+  font-family:Inter,sans-serif;
+  min-height:100vh;
   background-image:
-    radial-gradient(circle at 10% 10%, #39207855, transparent 35%),
-    radial-gradient(circle at 90% 90%, #086b7850, transparent 35%);
+  radial-gradient(ellipse at 10% 0%,#5532a733,transparent 40%),
+  radial-gradient(ellipse at 100% 80%,#087d9b22,transparent 40%);
 }
-
-.container {
-  max-width: 1050px;
-  margin: auto;
-  padding: 35px 20px;
-}
-
-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  margin-bottom: 50px;
-}
-
-.logo {
-  font-size: 25px;
-  font-weight: 900;
-  color: #a78bfa;
-}
-
-.logo span { color: white; }
-
-.best-score {
-  background: #ffffff12;
-  border: 1px solid #ffffff20;
-  padding: 11px 16px;
-  border-radius: 12px;
-  font-size: 13px;
-}
-
-.hero {
-  text-align: center;
-  margin-bottom: 38px;
-}
-
-.hero-icon {
-  font-size: 65px;
-  margin-bottom: 12px;
-}
-
-.hero h1 {
-  font-size: clamp(35px, 7vw, 60px);
-  font-weight: 900;
-  letter-spacing: -2px;
-}
-
-.hero h1 span {
-  background: linear-gradient(90deg,#a78bfa,#4dd9e8);
-  -webkit-background-clip: text;
-  color: transparent;
-}
-
-.hero p {
-  color: #aaa9c1;
-  margin-top: 12px;
-  line-height: 1.7;
-}
-
-.panel {
-  background: #17172a;
-  border: 1px solid #ffffff18;
-  padding: 28px;
-  border-radius: 22px;
-  margin-bottom: 25px;
-}
-
-h2 { margin-bottom: 18px; }
-
-.name-area {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-input {
-  flex: 1;
-  min-width: 180px;
-  padding: 15px;
-  border-radius: 12px;
-  border: 1px solid #45415f;
-  background: #0d0d1e;
-  color: white;
-  outline: none;
-  font-size: 15px;
-}
-
-button {
-  border: none;
-  cursor: pointer;
-  font-family: inherit;
-  font-weight: 700;
-  transition: .2s;
-}
-
-button:hover {
-  transform: translateY(-2px);
-  filter: brightness(1.15);
-}
-
-.primary {
-  background: linear-gradient(100deg,#8b5cf6,#06b6d4);
-  color: white;
-  padding: 14px 22px;
-  border-radius: 12px;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(2,1fr);
-  gap: 17px;
-}
-
-.game-card {
-  background: linear-gradient(140deg,#252440,#19192e);
-  border: 1px solid #ffffff18;
-  padding: 23px;
-  border-radius: 17px;
-  cursor: pointer;
-  transition: .25s;
-}
-
-.game-card:hover {
-  border-color: #a78bfa;
-  transform: translateY(-5px);
-}
-
-.game-icon { font-size: 37px; }
-
-.game-card h3 {
-  margin: 13px 0 8px;
-}
-
-.game-card p {
-  font-size: 13px;
-  color: #aaa9c1;
-  line-height: 1.6;
-}
-
-.tag {
-  display: inline-block;
-  margin-top: 14px;
-  padding: 6px 10px;
-  border-radius: 20px;
-  background: #8b5cf622;
-  color: #c4b5fd;
-  font-size: 11px;
-}
-
-#gameScreen, #resultScreen { display: none; }
-
-.game-top {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-bottom: 20px;
-}
-
-.stat {
-  background: #ffffff12;
-  padding: 12px 17px;
-  border-radius: 12px;
-  font-size: 14px;
-}
-
-.timer {
-  color: #67e8f9;
-  font-weight: 800;
-}
-
-.progress {
-  height: 7px;
-  background: #34334b;
-  border-radius: 10px;
-  margin-bottom: 25px;
-  overflow: hidden;
-}
-
-#progressBar {
-  height: 100%;
-  width: 100%;
-  background: linear-gradient(90deg,#8b5cf6,#06b6d4);
-  transition: width 1s linear;
-}
-
-#questionTitle {
-  font-size: 23px;
-  margin-bottom: 22px;
-  line-height: 1.5;
-}
-
-.answers {
-  display: grid;
-  grid-template-columns: repeat(2,1fr);
-  gap: 12px;
-}
-
-.answer-btn {
-  background: #26253e;
-  color: white;
-  padding: 17px 12px;
-  border: 1px solid #ffffff20;
-  border-radius: 12px;
-  font-size: 16px;
-}
-
-.answer-btn.correct {
-  background: #087b54;
-}
-
-.answer-btn.wrong {
-  background: #a42d45;
-}
-
-.answer-btn:disabled {
-  cursor: default;
-}
-
-#feedback {
-  min-height: 30px;
-  margin-top: 18px;
-  color: #67e8f9;
-  font-weight: 700;
-}
-
-.memory-grid {
-  display: grid;
-  grid-template-columns: repeat(4,1fr);
-  gap: 12px;
-}
-
-.memory-card {
-  min-height: 80px;
-  font-size: 32px;
-  background: #292641;
-  border: 1px solid #ffffff25;
-  border-radius: 13px;
-  color: white;
-}
-
-.memory-card.matched {
-  background: #087b54;
-  cursor: default;
-}
-
-.memory-card:disabled {
-  cursor: default;
-}
-
-.result {
-  text-align: center;
-  padding: 25px 5px;
-}
-
-.result-icon { font-size: 75px; }
-
-.result h2 {
-  font-size: 34px;
-  margin: 15px 0;
-}
-
-.final-score {
-  font-size: 55px;
-  font-weight: 900;
-  color: #67e8f9;
-  margin: 15px;
-}
-
-footer {
-  text-align: center;
-  padding: 30px 10px;
-  color: #85839f;
-  font-size: 12px;
-}
-
-.hidden { display: none !important; }
-
-@media(max-width:600px) {
-  .grid { grid-template-columns: 1fr; }
-  .answers { grid-template-columns: 1fr; }
-  .panel { padding: 20px 15px; }
-  header { margin-bottom: 35px; }
-  .memory-grid { gap: 7px; }
-  .memory-card { min-height: 65px; }
-}
+button,input{font:inherit}
+button{cursor:pointer}
+.app{max-width:1050px;margin:auto;padding:25px 20px 50px}
+header{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:40px}
+.logo{font-weight:900;font-size:23px;letter-spacing:-1px}
+.logo span{color:var(--cyan)}
+.version{color:var(--purple);font-size:10px;letter-spacing:2px}
+.header-right{display:flex;gap:10px;align-items:center}
+.pill{padding:10px 14px;border:1px solid #ffffff1c;background:#ffffff09;border-radius:12px;font-size:12px}
+.hero{text-align:center;padding:45px 15px 35px}
+.orb{width:110px;height:110px;margin:0 auto 25px;border-radius:32px;display:grid;place-items:center;font-size:56px;background:linear-gradient(135deg,#6d49d6,#087e9a);box-shadow:0 0 65px #8c65ff55;transform:rotate(-5deg)}
+.eyebrow{font-size:11px;letter-spacing:4px;color:var(--cyan);font-weight:800;margin-bottom:14px}
+h1{font-size:clamp(38px,8vw,72px);font-weight:900;letter-spacing:-3px;line-height:1.05}
+.gradient{background:linear-gradient(90deg,#a78bfa,#4de4ef);background-clip:text;color:transparent}
+.subtitle{max-width:570px;margin:18px auto;color:var(--muted);line-height:1.8;font-size:14px}
+.btn{border:0;border-radius:12px;padding:15px 23px;background:linear-gradient(100deg,#8057ee,#168fae);color:white;font-weight:800;box-shadow:0 8px 25px #7955e533;transition:.2s}
+.btn:hover{transform:translateY(-3px);filter:brightness(1.15)}
+.btn.secondary{background:#ffffff0c;border:1px solid #ffffff25;box-shadow:none}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.section{margin-top:28px}
+.section-title{font-size:13px;letter-spacing:2px;color:var(--muted);margin-bottom:15px}
+.mission-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.mission{background:linear-gradient(145deg,#1a2037,#111526);border:1px solid #ffffff16;padding:17px 12px;border-radius:16px;min-height:145px}
+.mission .emoji{font-size:30px;margin-bottom:15px}
+.mission h3{font-size:12px;margin-bottom:7px}
+.mission p{font-size:10px;color:var(--muted);line-height:1.5}
+.mission.active{border-color:var(--purple)}
+.mission.locked{opacity:.42}
+.panel{background:linear-gradient(145deg,#171e33,#111627);border:1px solid #ffffff19;border-radius:20px;padding:26px;margin-top:22px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.feature{background:#ffffff08;padding:17px;border-radius:13px}
+.feature b{font-size:13px}
+.feature p{color:var(--muted);font-size:11px;margin-top:6px;line-height:1.6}
+.screen{display:none}
+.game-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.stat{background:#ffffff0c;border:1px solid #ffffff16;border-radius:11px;padding:11px 14px;font-size:12px}
+.stat strong{color:var(--cyan)}
+.progress{height:6px;background:#ffffff16;border-radius:10px;overflow:hidden;margin-bottom:25px}
+.progress div{height:100%;background:linear-gradient(90deg,var(--purple),var(--cyan));width:0;transition:.4s}
+.room-label{font-size:10px;letter-spacing:3px;color:var(--cyan);margin-bottom:12px}
+h2{font-size:clamp(23px,4vw,34px);margin-bottom:12px}
+.description{font-size:13px;color:var(--muted);line-height:1.8;margin-bottom:22px}
+.challenge{background:#0b1020;border:1px solid #ffffff18;border-radius:15px;padding:23px;margin:18px 0}
+.options{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.option{background:#222a43;color:white;border:1px solid #ffffff20;border-radius:12px;padding:15px;font-size:15px;font-weight:700}
+.option:hover{border-color:var(--cyan);background:#283653}
+.option.good{background:#126446;border-color:var(--green)}
+.option.bad{background:#712d46;border-color:var(--red)}
+.feedback{min-height:28px;color:var(--cyan);font-size:13px;font-weight:700;margin:15px 0}
+.big-symbols{font-size:38px;letter-spacing:12px;text-align:center;padding:20px 5px;line-height:1.6}
+.signal-buttons{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:15px}
+.signal-buttons button{font-size:29px;padding:16px 5px;border:1px solid #ffffff20;background:#242b43;border-radius:12px;color:white}
+.signal-buttons button:active{background:#7658c8}
+.code-input{width:100%;background:#171e33;border:1px solid #4c5470;color:white;border-radius:12px;padding:16px;font-size:20px;letter-spacing:5px;text-align:center;outline:none;margin:12px 0}
+.code-input:focus{border-color:var(--cyan)}
+.route{display:block;width:100%;text-align:left;background:#202943;border:1px solid #ffffff1c;color:white;padding:16px;border-radius:12px;margin:10px 0}
+.route:hover{border-color:var(--cyan)}
+#gameScreen .panel{margin-top:0}
+#gameScreen .btn{margin-top:5px}
+.result{text-align:center;padding:45px 20px}
+.result-icon{font-size:75px;margin-bottom:20px}
+.result-score{font-size:65px;font-weight:900;color:var(--cyan);margin:15px}
+.result p{color:var(--muted);line-height:1.8}
+.hidden{display:none!important}
+footer{text-align:center;color:#626d89;font-size:11px;margin-top:40px;line-height:2}
+@media(max-width:750px){.mission-grid{grid-template-columns:repeat(2,1fr)}.mission:last-child{grid-column:span 2}.features{grid-template-columns:1fr}}
+@media(max-width:450px){.app{padding:18px 12px}.hero{padding:25px 5px}.panel{padding:19px 14px}.signal-buttons button{font-size:23px}.header-right{gap:5px}.pill{padding:8px}}
 </style>
 </head>
-
 <body>
-<div class="container">
-
+<div class="app">
 <header>
-  <div class="logo">🧠 BRAIN<span>BATTLE</span></div>
-  <div class="best-score">🏆 Best Score: <b id="bestScore">0</b></div>
+  <div>
+    <div class="logo">🧠 BRAIN<span>BATTLE</span></div>
+    <div class="version">THE MIND VAULT / VERSION 2.0</div>
+  </div>
+  <div class="header-right">
+    <div class="pill">🏆 BEST <b id="best">0</b></div>
+    <div class="pill">⚡ XP <b id="totalXP">0</b></div>
+  </div>
 </header>
 
 <section id="homeScreen">
   <div class="hero">
-    <div class="hero-icon">🧠</div>
-    <h1>Train Your Brain.<br><span>Beat The Clock.</span></h1>
-    <p>Challenge your mind, test your memory and become the ultimate Brain Champion!</p>
+    <div class="orb">🧠</div>
+    <div class="eyebrow">CLASSIFIED MISSION // 001</div>
+    <h1>THE MIND<br><span class="gradient">VAULT</span></h1>
+    <p class="subtitle">A secret digital vault has locked itself. Five unique brain missions stand between you and freedom. Think fast. Decode secrets. Escape the impossible.</p>
+    <button class="btn" onclick="startGame()">ENTER THE VAULT →</button>
   </div>
 
-  <div class="panel">
-    <h2>👋 Welcome, Challenger!</h2>
-    <div class="name-area">
-      <input id="playerName" placeholder="Enter your name..." maxlength="20">
-      <button class="primary" onclick="startGame()">Start Playing →</button>
+  <div class="section">
+    <div class="section-title">YOUR FIVE MISSIONS</div>
+    <div class="mission-grid">
+      <div class="mission active"><div class="emoji">📡</div><h3>01 SIGNAL RECALL</h3><p>Remember the secret signal sequence.</p></div>
+      <div class="mission locked"><div class="emoji">🔐</div><h3>02 CODE BREAKER</h3><p>Decode a hidden message.</p></div>
+      <div class="mission locked"><div class="emoji">🕵️</div><h3>03 LOGIC CHAMBER</h3><p>Find the only correct deduction.</p></div>
+      <div class="mission locked"><div class="emoji">🧬</div><h3>04 PATTERN LAB</h3><p>Discover the missing pattern.</p></div>
+      <div class="mission locked"><div class="emoji">🚪</div><h3>05 FINAL ESCAPE</h3><p>Crack the vault's final code.</p></div>
     </div>
   </div>
 
   <div class="panel">
-    <h2>🎮 Choose Your Challenge</h2>
-    <div class="grid">
-      <div class="game-card" onclick="selectGame('memory')">
-        <div class="game-icon">🃏</div>
-        <h3>Memory Match</h3>
-        <p>Remember the cards and find matching pairs.</p>
-        <span class="tag">MEMORY SKILL</span>
-      </div>
-
-      <div class="game-card" onclick="selectGame('number')">
-        <div class="game-icon">🔢</div>
-        <h3>Number Ninja</h3>
-        <p>Find the missing number in number sequences.</p>
-        <span class="tag">MATH SKILL</span>
-      </div>
-
-      <div class="game-card" onclick="selectGame('quiz')">
-        <div class="game-icon">⚡</div>
-        <h3>Quick Quiz</h3>
-        <p>Answer fun general knowledge questions quickly.</p>
-        <span class="tag">KNOWLEDGE</span>
-      </div>
-
-      <div class="game-card" onclick="selectGame('pattern')">
-        <div class="game-icon">🎨</div>
-        <h3>Pattern Master</h3>
-        <p>Understand the pattern and choose what comes next.</p>
-        <span class="tag">LOGIC SKILL</span>
-      </div>
+    <div class="section-title">MISSION RULES</div>
+    <div class="features">
+      <div class="feature"><b>❤️ 3 Lives</b><p>Wrong answers cost one life. Protect your chances.</p></div>
+      <div class="feature"><b>⏱ 180 Seconds</b><p>Complete the entire operation before time runs out.</p></div>
+      <div class="feature"><b>⚡ Earn XP</b><p>Every solved mission earns points and raises your rank.</p></div>
     </div>
   </div>
 </section>
 
-<section id="gameScreen">
+<section id="gameScreen" class="screen">
+  <div class="game-top">
+    <div class="stat">MISSION <strong id="missionNo">01 / 05</strong></div>
+    <div class="stat">❤️ <strong id="lives">3</strong></div>
+    <div class="stat">⚡ XP <strong id="xp">0</strong></div>
+    <div class="stat">⏱ <strong id="timer">180</strong>s</div>
+  </div>
+  <div class="progress"><div id="progressBar"></div></div>
   <div class="panel">
-    <div class="game-top">
-      <div class="stat">👤 <span id="currentPlayer"></span></div>
-      <div class="stat">⭐ Score: <b id="score">0</b></div>
-      <div class="stat timer">⏱ <span id="time">45</span>s</div>
-    </div>
-
-    <div class="progress">
-      <div id="progressBar"></div>
-    </div>
-
-    <h2 id="gameName">Challenge</h2>
-    <div id="questionArea">
-      <h3 id="questionTitle"></h3>
-      <div id="answers" class="answers"></div>
-    </div>
-    <div id="feedback"></div>
-    <br>
-    <button class="primary" onclick="goHome()">← Back to Home</button>
+    <div class="room-label" id="roomLabel">ROOM 01 // SIGNAL RECALL</div>
+    <h2 id="missionTitle">Remember the signal</h2>
+    <p class="description" id="missionDesc"></p>
+    <div class="challenge" id="challenge"></div>
+    <div class="feedback" id="feedback" aria-live="polite"></div>
+    <button class="btn secondary" onclick="quitGame()">EXIT MISSION</button>
   </div>
 </section>
 
-<section id="resultScreen">
+<section id="resultScreen" class="screen">
   <div class="panel result">
-    <div class="result-icon">🏆</div>
-    <h2>Challenge Completed!</h2>
-    <p id="resultMessage">Amazing work!</p>
-    <div class="final-score" id="finalScore">0</div>
-    <p>Points Earned</p>
+    <div class="result-icon" id="resultIcon">🏆</div>
+    <div class="eyebrow">MISSION REPORT</div>
+    <h2 id="resultTitle">VAULT UNLOCKED!</h2>
+    <div class="result-score" id="finalXP">0</div>
+    <p>EXPERIENCE POINTS</p>
     <br>
-    <p id="rank"></p>
+    <h3 id="rank"></h3>
+    <p id="resultText"></p>
     <br>
-    <button class="primary" onclick="goHome()">Play Again ↻</button>
+    <button class="btn" onclick="goHome()">RETURN TO BASE ↗</button>
   </div>
 </section>
 
-<footer>
-  Brain Battle © 2026 | Train Your Brain. Every Day.
-</footer>
-
+<footer>BRAIN BATTLE 2.0 · THE MIND VAULT<br>Challenge your mind. Unlock your potential.</footer>
 </div>
 
 <script>
-let player = "";
-let score = 0;
-let timeLeft = 45;
-let timer;
-let currentMode = "";
-let questionIndex = 0;
-let memoryFirst = null;
-let memoryLock = false;
-let memoryMatches = 0;
-
 const $ = id => document.getElementById(id);
+let mission=0, xp=0, lives=3, seconds=180, clock=null;
+let sequence=[], chosen=[], signalReady=false, busy=false;
 
-function getBest() {
-  return Number(localStorage.getItem("brainBattleBest") || 0);
+let best=Number(localStorage.getItem("vaultBest")||0);
+let total=Number(localStorage.getItem("vaultXP")||0);
+$("best").textContent=best;
+$("totalXP").textContent=total;
+
+const missions=[
+ {title:"Signal Recall",desc:"A security signal is being transmitted. Watch the symbols carefully. When they disappear, repeat the exact sequence in the correct order.",label:"ROOM 01 // SIGNAL RECALL"},
+ {title:"Code Breaker",desc:"An intercepted message uses a Caesar cipher. Every letter has moved forward by 3 positions. Decode the message to reveal the secret word.",label:"ROOM 02 // CODE BREAKER"},
+ {title:"Logic Chamber",desc:"Three boxes contain one secret key. Only one of the three statements below is true. Use logic to find the correct box.",label:"ROOM 03 // LOGIC CHAMBER"},
+ {title:"Pattern Lab",desc:"The vault's pattern system is incomplete. Study the sequence and identify the missing symbol.",label:"ROOM 04 // PATTERN LAB"},
+ {title:"Final Escape",desc:"You reached the final vault door. Solve all three clues and enter the three-digit escape code to complete your mission.",label:"ROOM 05 // FINAL ESCAPE"}
+];
+
+function startGame(){
+ mission=0;xp=0;lives=3;seconds=180;
+ $("homeScreen").style.display="none";
+ $("resultScreen").style.display="none";
+ $("gameScreen").style.display="block";
+ updateHUD();
+ clock=setInterval(()=>{
+   seconds--;
+   $("timer").textContent=seconds;
+   if(seconds<=0) finish(false,"Time has run out. The vault has sealed itself.");
+ },1000);
+ renderMission();
 }
 
-$("bestScore").textContent = getBest();
-
-function startGame() {
-  player = $("playerName").value.trim();
-
-  if (!player) {
-    alert("Please enter your name first!");
-    return;
-  }
-
-  $("currentPlayer").textContent = player;
-  $("homeScreen").style.display = "block";
-  $("playerName").blur();
+function updateHUD(){
+ $("missionNo").textContent=String(mission+1).padStart(2,"0")+" / 05";
+ $("lives").textContent="❤️".repeat(lives)+"🖤".repeat(3-lives);
+ $("xp").textContent=xp;
+ $("progressBar").style.width=(mission/5*100)+"%";
 }
 
-function selectGame(mode) {
-  player = $("playerName").value.trim();
+function setup(title,desc){
+ const m=missions[mission];
+ $("roomLabel").textContent=m.label;
+ $("missionTitle").textContent=title||m.title;
+ $("missionDesc").textContent=desc||m.desc;
+ $("feedback").textContent="";
+ $("challenge").innerHTML="";
+ updateHUD();
+}
 
-  if (!player) {
-    alert("Please enter your name first!");
-    $("playerName").focus();
-    return;
-  }
+function renderMission(){
+ if(mission===0) signalMission();
+ if(mission===1) cipherMission();
+ if(mission===2) logicMission();
+ if(mission===3) patternMission();
+ if(mission===4) finalMission();
+}
 
-  currentMode = mode;
-  score = 0;
-  timeLeft = 45;
-  questionIndex = 0;
-  memoryMatches = 0;
-  memoryFirst = null;
-  memoryLock = false;
+function signalMission(){
+ setup();
+ sequence=["🔴","🔵","🟢","🟡"];
+ chosen=[];
+ signalReady=false;
+ const area=$("challenge");
+ area.innerHTML='<div class="room-label">TRANSMITTING SECURITY SIGNAL...</div><div class="big-symbols" id="signalDisplay">● ● ● ●</div><p style="text-align:center;color:#9ca5bd;font-size:12px" id="signalHint">Memorise the sequence!</p>';
+ let i=0;
+ const display=$("signalDisplay");
+ const show=()=>{
+  display.textContent=sequence.slice(0,i+1).join("  ");
+  i++;
+  if(i<sequence.length)setTimeout(show,850);
+  else setTimeout(()=>{
+    display.textContent="❔  ❔  ❔  ❔";
+    $("signalHint").textContent="Now repeat the sequence in order.";
+    signalReady=true;
+    drawSignalButtons();
+  },1000);
+ };
+ setTimeout(show,500);
+}
 
-  $("homeScreen").style.display = "none";
-  $("resultScreen").style.display = "none";
-  $("gameScreen").style.display = "block";
-
-  $("score").textContent = score;
-  $("time").textContent = timeLeft;
-  $("progressBar").style.width = "100%";
-  $("feedback").textContent = "";
-
-  const names = {
-    memory: "🃏 Memory Match",
-    number: "🔢 Number Ninja",
-    quiz: "⚡ Quick Quiz",
-    pattern: "🎨 Pattern Master"
+function drawSignalButtons(){
+ const area=$("challenge");
+ const row=document.createElement("div");
+ row.className="signal-buttons";
+ ["🔴","🔵","🟢","🟡"].forEach(symbol=>{
+  const b=document.createElement("button");
+  b.textContent=symbol;
+  b.onclick=()=>{
+   if(!signalReady||busy)return;
+   chosen.push(symbol);
+   $("signalHint").textContent="Your sequence: "+chosen.join(" ");
+   if(chosen.length===sequence.length){
+    signalReady=false;
+    if(chosen.every((x,i)=>x===sequence[i]))success("Perfect memory! Signal accepted.");
+    else fail("Incorrect signal. The security system detected an error.");
+   }
   };
-
-  $("gameName").textContent = names[mode];
-
-  if (mode === "memory") setupMemory();
-  else showQuestion();
-
-  clearInterval(timer);
-  timer = setInterval(() => {
-    timeLeft--;
-    $("time").textContent = timeLeft;
-    $("progressBar").style.width =
-      (timeLeft / 45 * 100) + "%";
-
-    if (timeLeft <= 0) endGame();
-  }, 1000);
+  row.appendChild(b);
+ });
+ area.appendChild(row);
 }
 
-const questions = {
-  number: [
-    {q:"2, 4, 6, 8, ?",a:["9","10","12","14"],c:"10"},
-    {q:"5, 10, 20, 40, ?",a:["45","60","80","100"],c:"80"},
-    {q:"1, 4, 9, 16, ?",a:["20","25","30","36"],c:"25"},
-    {q:"3, 6, 9, 12, ?",a:["13","14","15","18"],c:"15"},
-    {q:"100, 90, 80, 70, ?",a:["50","55","60","65"],c:"60"},
-    {q:"2, 6, 12, 20, ?",a:["24","28","30","32"],c:"30"},
-    {q:"1, 2, 4, 8, ?",a:["10","12","16","18"],c:"16"}
-  ],
-  quiz: [
-    {q:"Which planet is known as the Red Planet?",a:["Earth","Mars","Venus","Jupiter"],c:"Mars"},
-    {q:"How many days are there in a leap year?",a:["364","365","366","367"],c:"366"},
-    {q:"Which is the largest ocean?",a:["Indian","Atlantic","Pacific","Arctic"],c:"Pacific"},
-    {q:"What is the capital of Japan?",a:["Seoul","Tokyo","Beijing","Bangkok"],c:"Tokyo"},
-    {q:"Which gas do plants absorb?",a:["Oxygen","Nitrogen","Carbon dioxide","Hydrogen"],c:"Carbon dioxide"},
-    {q:"How many sides does a hexagon have?",a:["5","6","7","8"],c:"6"},
-    {q:"Which animal is known as the King of the Jungle?",a:["Tiger","Lion","Elephant","Leopard"],c:"Lion"}
-  ],
-  pattern: [
-    {q:"🔴 🔵 🔴 🔵 🔴 ?",a:["🔴","🔵","🟢","🟡"],c:"🔵"},
-    {q:"⭐ ⭐ 🌙 ⭐ ⭐ 🌙 ?",a:["⭐","🌙","☀️","❤️"],c:"⭐"},
-    {q:"🟩 🟩 🟥 🟩 🟩 🟥 ?",a:["🟥","🟩","🟦","🟨"],c:"🟩"},
-    {q:"1, 3, 1, 3, 1, ?",a:["1","2","3","4"],c:"3"},
-    {q:"🐱 🐶 🐱 🐶 🐱 ?",a:["🐱","🐶","🐭","🐰"],c:"🐶"},
-    {q:"🔺 🔺 ⚪ 🔺 🔺 ⚪ ?",a:["🔺","⚪","🟪","🟠"],c:"🔺"},
-    {q:"A, B, A, B, A, ?",a:["A","B","C","D"],c:"B"}
-  ]
-};
-
-function showQuestion() {
-  const list = questions[currentMode];
-  const q = list[questionIndex % list.length];
-
-  $("questionTitle").textContent = q.q;
-  $("answers").innerHTML = "";
-
-  q.a.forEach(answer => {
-    const btn = document.createElement("button");
-    btn.className = "answer-btn";
-    btn.textContent = answer;
-    btn.onclick = () => checkAnswer(btn, answer, q.c);
-    $("answers").appendChild(btn);
-  });
+function cipherMission(){
+ setup();
+ $("challenge").innerHTML=`
+ <div style="text-align:center">
+ <div style="font-size:11px;color:#9ca5bd;letter-spacing:2px">INTERCEPTED MESSAGE</div>
+ <div style="font-size:42px;font-weight:900;letter-spacing:10px;color:#4de4ef;margin:22px 0">FDW</div>
+ <p style="font-size:12px;color:#9ca5bd">HINT: Move every letter BACK by 3 positions.</p>
+ <input class="code-input" id="cipherAnswer" maxlength="10" placeholder="ENTER DECODED WORD" autocomplete="off">
+ <button class="btn" id="cipherSubmit">DECODE MESSAGE</button>
+ </div>`;
+ $("cipherSubmit").onclick=()=>{
+  const val=$("cipherAnswer").value.trim().toUpperCase();
+  if(val==="CAT")success("Message decoded! Access granted.");
+  else fail("Wrong decoding. Check the letter shift and try again.");
+ };
+ $("cipherAnswer").addEventListener("keydown",e=>{if(e.key==="Enter")$("cipherSubmit").click()});
 }
 
-function checkAnswer(btn, answer, correct) {
-  const buttons = document.querySelectorAll(".answer-btn");
-  buttons.forEach(b => b.disabled = true);
-
-  if (answer === correct) {
-    score += 10;
-    btn.classList.add("correct");
-    $("feedback").textContent = "🎉 Correct! +10 points";
-  } else {
-    btn.classList.add("wrong");
-    $("feedback").textContent = "❌ Correct answer: " + correct;
-    buttons.forEach(b => {
-      if (b.textContent === correct) b.classList.add("correct");
-    });
-  }
-
-  $("score").textContent = score;
-  questionIndex++;
-
-  setTimeout(() => {
-    if (timeLeft > 0) {
-      $("feedback").textContent = "";
-      showQuestion();
-    }
-  }, 850);
+function logicMission(){
+ setup();
+ $("challenge").innerHTML=`
+ <div style="display:grid;gap:12px">
+ <div class="feature"><b style="color:#ff7777">🔴 RED BOX</b><p>"The key is not in this box."</p></div>
+ <div class="feature"><b style="color:#66c9ff">🔵 BLUE BOX</b><p>"The key is in the red box."</p></div>
+ <div class="feature"><b style="color:#6ee7a7">🟢 GREEN BOX</b><p>"The key is not in the blue box."</p></div>
+ <p style="color:#4de4ef;font-size:13px">Exactly ONE statement is true. Where is the key?</p>
+ <div class="options" id="logicOptions">
+ <button class="option">🔴 Red</button>
+ <button class="option">🔵 Blue</button>
+ <button class="option">🟢 Green</button>
+ <button class="option">⚫ None</button>
+ </div></div>`;
+ [...$("logicOptions").children].forEach((b,i)=>b.onclick=()=>i===1?success("Excellent deduction! The blue box holds the key."):fail("Not quite! Test each box against all three statements."));
 }
 
-function setupMemory() {
-  $("questionTitle").textContent =
-    "Find all 6 matching pairs! Click two cards at a time.";
-
-  const emojis = ["🍎","🚀","🎯","🐼","⚽","🌈"];
-  const cards = [...emojis,...emojis].sort(() => Math.random() - 0.5);
-
-  $("answers").className = "memory-grid";
-  $("answers").innerHTML = "";
-
-  cards.forEach((emoji,index) => {
-    const btn = document.createElement("button");
-    btn.className = "memory-card";
-    btn.textContent = "❔";
-    btn.dataset.emoji = emoji;
-    btn.dataset.index = index;
-    btn.onclick = () => flipCard(btn);
-    $("answers").appendChild(btn);
-  });
+function patternMission(){
+ setup();
+ $("challenge").innerHTML=`
+ <div style="text-align:center">
+ <div style="font-size:12px;color:#9ca5bd;letter-spacing:2px">COMPLETE THE SEQUENCE</div>
+ <div class="big-symbols">🔺 🔵 🔺 🔵 🔺 ❓</div>
+ <div class="options">
+ <button class="option">🔺 Triangle</button>
+ <button class="option">🔵 Circle</button>
+ <button class="option">🟩 Square</button>
+ <button class="option">⭐ Star</button>
+ </div></div>`;
+ [...$("challenge").querySelectorAll(".option")].forEach((b,i)=>b.onclick=()=>i===1?success("Pattern identified! The system is stabilised."):fail("Pattern mismatch. Observe the alternating shapes."));
 }
 
-function flipCard(btn) {
-  if (memoryLock || btn.disabled || btn === memoryFirst) return;
-
-  btn.textContent = btn.dataset.emoji;
-  btn.disabled = true;
-
-  if (!memoryFirst) {
-    memoryFirst = btn;
-    return;
-  }
-
-  if (memoryFirst.dataset.emoji === btn.dataset.emoji) {
-    memoryFirst.classList.add("matched");
-    btn.classList.add("matched");
-    memoryMatches++;
-    score += 10;
-    $("score").textContent = score;
-    $("feedback").textContent = "✨ Match found! +10 points";
-    memoryFirst = null;
-
-    if (memoryMatches === 6) {
-      setTimeout(endGame, 600);
-    }
-  } else {
-    memoryLock = true;
-    $("feedback").textContent = "Try another pair!";
-
-    setTimeout(() => {
-      memoryFirst.textContent = "❔";
-      btn.textContent = "❔";
-      memoryFirst.disabled = false;
-      btn.disabled = false;
-      memoryFirst = null;
-      memoryLock = false;
-    }, 800);
-  }
+function finalMission(){
+ setup();
+ $("challenge").innerHTML=`
+ <div style="text-align:center">
+ <div style="font-size:62px">🚪</div>
+ <div class="room-label">FINAL SECURITY PROTOCOL</div>
+ <div class="feature" style="text-align:left;margin:12px 0">
+ <p>CLUE 1: Number of sides of a triangle.</p>
+ <p>CLUE 2: Number of letters in the word TEN.</p>
+ <p>CLUE 3: What is 2 + 2?</p>
+ </div>
+ <p style="color:#4de4ef;font-size:13px">Combine the answers to create a three-digit code.</p>
+ <input class="code-input" id="finalAnswer" maxlength="3" inputmode="numeric" placeholder="_ _ _">
+ <button class="btn" id="finalSubmit">UNLOCK THE VAULT</button>
+ </div>`;
+ $("finalSubmit").onclick=()=>{
+  if($("finalAnswer").value.trim()==="334")success("The vault is unlocked! You escaped!");
+  else fail("Incorrect code. Recheck all three clues.");
+ };
+ $("finalAnswer").addEventListener("keydown",e=>{if(e.key==="Enter")$("finalSubmit").click()});
 }
 
-function endGame() {
-  clearInterval(timer);
-
-  $("gameScreen").style.display = "none";
-  $("resultScreen").style.display = "block";
-
-  const best = Math.max(score, getBest());
-  localStorage.setItem("brainBattleBest", best);
-  $("bestScore").textContent = best;
-
-  $("finalScore").textContent = score;
-  $("resultMessage").textContent = "Well played, " + player + "!";
-
-  let rank = "🌱 Brain Beginner";
-  if (score >= 60) rank = "🧠 Brain Master";
-  else if (score >= 30) rank = "⚡ Smart Thinker";
-  else if (score >= 10) rank = "⭐ Quick Learner";
-
-  $("rank").textContent = "Your Rank: " + rank;
+function success(message){
+ if(busy)return;
+ busy=true;
+ const reward=[20,25,30,35,50][mission];
+ xp+=reward;
+ $("feedback").textContent="✓ "+message+"  +"+reward+" XP";
+ updateHUD();
+ setTimeout(()=>{
+  busy=false;
+  mission++;
+  if(mission>=5)finish(true,"All five missions completed. You escaped the Mind Vault!");
+  else renderMission();
+ },1300);
 }
 
-function goHome() {
-  clearInterval(timer);
-  $("gameScreen").style.display = "none";
-  $("resultScreen").style.display = "none";
-  $("homeScreen").style.display = "block";
-  $("answers").className = "answers";
-  $("feedback").textContent = "";
+function fail(message){
+ if(busy)return;
+ lives--;
+ $("feedback").textContent="✕ "+message;
+ updateHUD();
+ if(lives<=0){
+  busy=true;
+  setTimeout(()=>finish(false,"You ran out of lives. The vault remains locked."),900);
+ }
+}
+
+function finish(won,message){
+ clearInterval(clock);
+ busy=false;
+ $("gameScreen").style.display="none";
+ $("resultScreen").style.display="block";
+ const newBest=Math.max(best,xp);
+ localStorage.setItem("vaultBest",newBest);
+ localStorage.setItem("vaultXP",total+xp);
+ $("best").textContent=newBest;
+ $("totalXP").textContent=total+xp;
+ best=newBest;total+=xp;
+ $("resultIcon").textContent=won?"🏆":"🔒";
+ $("resultTitle").textContent=won?"VAULT UNLOCKED!":"MISSION FAILED";
+ $("finalXP").textContent=xp;
+ $("resultText").textContent=message;
+ $("rank").textContent=won?"👑 RANK: MASTER MIND":xp>=40?"⚡ RANK: SMART THINKER":"🌱 RANK: ROOKIE";
+ $("progressBar").style.width=(mission/5*100)+"%";
+}
+
+function quitGame(){
+ if(confirm("Leave this mission? Your current progress will end.")){
+  finish(false,"You left the mission before completing the vault.");
+ }
+}
+
+function goHome(){
+ clearInterval(clock);
+ busy=false;
+ $("resultScreen").style.display="none";
+ $("gameScreen").style.display="none";
+ $("homeScreen").style.display="block";
+ $("best").textContent=localStorage.getItem("vaultBest")||0;
+ $("totalXP").textContent=localStorage.getItem("vaultXP")||0;
 }
 </script>
 </body>
